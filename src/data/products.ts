@@ -17,7 +17,7 @@ export const products: Product[] = [
     price: 89,
     notes: "Vetiver, bergamota, ámbar",
     category: "Hombre",
-    image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=1200&auto=format&fit=crop",
+    image: "https://images.pexels.com/photos/3640668/pexels-photo-3640668.jpeg?auto=compress&cs=tinysrgb&w=1200",
     featured: true,
   },
   {
@@ -27,7 +27,7 @@ export const products: Product[] = [
     price: 95,
     notes: "Jazmín, neroli, almizcle blanco",
     category: "Mujer",
-    image: "https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=1200&auto=format&fit=crop",
+    image: "https://images.pexels.com/photos/4110337/pexels-photo-4110337.jpeg?auto=compress&cs=tinysrgb&w=1200",
     featured: true,
   },
   {
@@ -37,7 +37,7 @@ export const products: Product[] = [
     price: 110,
     notes: "Sándalo, cedro, iris",
     category: "Unisex",
-    image: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?q=80&w=1200&auto=format&fit=crop",
+    image: "https://images.pexels.com/photos/3910071/pexels-photo-3910071.jpeg?auto=compress&cs=tinysrgb&w=1200",
     featured: true,
   },
   {
@@ -47,7 +47,7 @@ export const products: Product[] = [
     price: 78,
     notes: "Limón, té blanco, almizcle",
     category: "Unisex",
-    image: "https://images.unsplash.com/photo-1619994403073-2cec844b8e63?q=80&w=1200&auto=format&fit=crop",
+    image: "https://images.pexels.com/photos/965989/pexels-photo-965989.jpeg?auto=compress&cs=tinysrgb&w=1200",
   },
   {
     id: "5",
@@ -56,7 +56,7 @@ export const products: Product[] = [
     price: 102,
     notes: "Rosa damascena, vainilla, pachulí",
     category: "Mujer",
-    image: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?q=80&w=1200&auto=format&fit=crop",
+    image: "https://images.pexels.com/photos/1961795/pexels-photo-1961795.jpeg?auto=compress&cs=tinysrgb&w=1200",
   },
   {
     id: "6",
@@ -65,6 +65,6 @@ export const products: Product[] = [
     price: 135,
     notes: "Oud, cuero, especias suaves",
     category: "Hombre",
-    image: "https://images.unsplash.com/photo-1563170351-be82bc888aa4?q=80&w=1200&auto=format&fit=crop",
+    image: "https://images.pexels.com/photos/3059609/pexels-photo-3059609.jpeg?auto=compress&cs=tinysrgb&w=1200",
   },
 ];

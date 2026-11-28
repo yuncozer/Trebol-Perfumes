@@ -61,15 +61,15 @@ export function Hero() {
       <div className="sticky top-0 flex h-[100svh] items-end overflow-hidden pt-20">
         <div ref={mediaRef} className="absolute inset-0 will-change-transform" aria-hidden="true">
           <Image
-            src="https://images.unsplash.com/photo-1615634260167-c8cdede054de?q=80&w=1800&auto=format&fit=crop"
+            src="https://images.pexels.com/photos/29805437/pexels-photo-29805437.jpeg?auto=compress&cs=tinysrgb&w=1600"
             alt="Frasco de perfume en ambiente oscuro"
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center opacity-50"
+            className="object-cover object-center opacity-45"
           />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(18,32,25,0.25),rgba(11,13,11,0.72)_55%,rgba(11,13,11,0.96))]" />
-          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/65 to-transparent" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(13,82,21,0.18),rgba(8,8,8,0.74)_55%,rgba(8,8,8,0.97))]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/70 to-transparent" />
         </div>
         <div
           ref={veilRef}
@@ -80,7 +80,7 @@ export function Hero() {
         <div className="relative mx-auto grid w-full max-w-7xl gap-16 px-6 pb-20 pt-24 lg:grid-cols-[1.1fr_0.9fr] lg:px-10 lg:pb-28">
           <div ref={contentRef} className="max-w-3xl will-change-[transform,opacity]">
             <p className="hero-reveal hero-reveal-1 text-[11px] uppercase tracking-[0.5em] text-gold">
-              Perfumería al detal · Venezuela
+              Perfumería al detal · San Cristóbal, Táchira
             </p>
             <h1 className="hero-reveal hero-reveal-2 mt-8 font-display text-[3.5rem] leading-[0.92] tracking-[-0.015em] text-foreground sm:text-7xl lg:text-[6.5rem]">
               El arte de
@@ -110,12 +110,12 @@ export function Hero() {
             ref={asideRef}
             className="hidden will-change-[transform,opacity] lg:flex lg:items-end lg:justify-end"
           >
-            <div className="hero-reveal hero-reveal-4 w-full max-w-sm border border-line/70 bg-forest-deep/30 p-8 backdrop-blur-sm">
-              <p className="text-[11px] uppercase tracking-[0.35em] text-moss">La casa</p>
+            <div className="hero-reveal hero-reveal-4 w-full max-w-sm border border-gold/25 bg-black/35 p-8 backdrop-blur-sm">
+              <p className="text-[11px] uppercase tracking-[0.35em] text-gold/80">La casa</p>
               <p className="mt-5 font-display text-3xl leading-tight text-foreground">
                 Fragancias con carácter, presencia y sobriedad.
               </p>
-              <div className="mt-8 grid grid-cols-3 gap-6 border-t border-line pt-6">
+              <div className="mt-8 grid grid-cols-3 gap-6 border-t border-gold/20 pt-6">
                 {[
                   { value: "01", label: "Curaduría selecta" },
                   { value: "02", label: "Atención personal" },

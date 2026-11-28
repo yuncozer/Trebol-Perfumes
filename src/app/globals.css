@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0b0d0b;
-  --foreground: #e7e1d6;
-  --forest: #122019;
-  --forest-deep: #0d1712;
-  --moss: #6e7a72;
-  --gold: #b89b72;
-  --line: rgba(231, 225, 214, 0.14);
+  --background: #080808;
+  --foreground: #e8e2d8;
+  --forest: #0d5215;
+  --forest-deep: #0a3d10;
+  --moss: #8a948c;
+  --gold: #c2a46d;
+  --line: rgba(194, 164, 109, 0.18);
 }
 
 @theme inline {
