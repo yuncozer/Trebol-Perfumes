@@ -1,0 +1,36 @@
+﻿import Link from "next/link";
+
+export function Footer() {
+  return (
+    <footer className="border-t border-line bg-forest-deep/40">
+      <div className="mx-auto grid w-full max-w-7xl gap-10 px-6 py-16 lg:grid-cols-[1.2fr_1fr_1fr] lg:px-10">
+        <div>
+          <p className="font-display text-3xl text-foreground">Trébol Perfumes</p>
+          <p className="mt-4 max-w-sm text-sm leading-7 text-moss">
+            Perfumería al detal con una curaduría sobria, elegante y pensada para quienes buscan
+            dejar una impresión duradera.
+          </p>
+        </div>
+        <div>
+          <p className="text-[11px] uppercase tracking-[0.3em] text-gold">Navegación</p>
+          <div className="mt-5 flex flex-col gap-3 text-sm text-moss">
+            <Link href="/" className="transition-colors hover:text-foreground">Inicio</Link>
+            <Link href="/catalogo" className="transition-colors hover:text-foreground">Catálogo</Link>
+            <a href="#experiencia" className="transition-colors hover:text-foreground">Experiencia</a>
+          </div>
+        </div>
+        <div>
+          <p className="text-[11px] uppercase tracking-[0.3em] text-gold">Contacto</p>
+          <div className="mt-5 flex flex-col gap-3 text-sm text-moss">
+            <p>Caracas, Venezuela</p>
+            <p>Atención personalizada por pedido</p>
+            <p className="text-foreground/80">Pasarela de pago: próximamente</p>
+          </div>
+        </div>
+      </div>
+      <div className="border-t border-line px-6 py-5 text-center text-[11px] uppercase tracking-[0.28em] text-moss">
+        © 2026 Trébol Perfumes
+      </div>
+    </footer>
+  );
+}

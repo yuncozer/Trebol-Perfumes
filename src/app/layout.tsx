@@ -1,0 +1,32 @@
+import type { Metadata } from "next";
+import { Jost, Marcellus } from "next/font/google";
+import "./globals.css";
+
+const marcellus = Marcellus({
+  variable: "--font-marcellus",
+  subsets: ["latin"],
+  weight: "400",
+});
+
+const jost = Jost({
+  variable: "--font-jost",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: "Trébol Perfumes | Perfumería al detal",
+  description:
+    "Tienda online de perfumería al detal en Venezuela. Fragancias selectas, experiencia sofisticada y atención personalizada.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="es" className={`${marcellus.variable} ${jost.variable} h-full`}>
+      <body className="min-h-full bg-background text-foreground antialiased">
+        {children}
+      </body>
+    </html>
+  );
+}
