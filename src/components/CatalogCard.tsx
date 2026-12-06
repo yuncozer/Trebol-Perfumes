@@ -1,23 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { UsageBadge } from "@/components/UsageBadge";
 import type { Product } from "@/data/products";
-
-function Sun() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
-      <circle cx="12" cy="12" r="4" />
-      <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-    </svg>
-  );
-}
-
-function Moon() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
-      <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
-    </svg>
-  );
-}
 
 export function CatalogCard({ product, index }: { product: Product; index: number }) {
   return (
@@ -46,9 +30,8 @@ export function CatalogCard({ product, index }: { product: Product; index: numbe
             <span className="h-px w-8 bg-gold/60" />
           </div>
         )}
-        <span className="absolute left-3 top-3 flex items-center gap-1.5 bg-background/85 px-2.5 py-1.5 text-[9px] uppercase tracking-[0.25em] text-gold backdrop-blur-sm">
-          {product.usage === "Día" ? <Sun /> : <Moon />}
-          {product.usage}
+        <span className="absolute left-3 top-3">
+          <UsageBadge usage={product.usage} />
         </span>
       </div>
       <div className="flex flex-1 flex-col pt-4">

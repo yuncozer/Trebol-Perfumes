@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useCart } from "@/components/CartProvider";
 
 const links = [
   { href: "/#coleccion", label: "Colección" },
@@ -12,6 +13,7 @@ const links = [
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const cart = useCart();
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -58,19 +60,37 @@ export function Navbar() {
           ))}
         </div>
 
-        <Link
-          href="/catalogo"
-          className="hidden border border-line px-5 py-2.5 text-[11px] uppercase tracking-[0.3em] text-foreground transition-all duration-300 hover:border-gold hover:text-gold md:inline-block"
-        >
-          Explorar
-        </Link>
-
+        <div className="flex items-center gap-1 sm:gap-3">
+          <Link
+            href="/catalogo"
+            className="hidden border border-line px-5 py-2.5 text-[11px] uppercase tracking-[0.3em] text-foreground transition-all duration-300 hover:border-gold hover:text-gold md:inline-block"
+          >
+            Explorar
+          </Link>
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(false);
+              cart.setOpen(true);
+            }}
+            aria-label={`Abrir carrito${cart.count ? `, ${cart.count} productos` : ""}`}
+            className="relative flex h-11 w-11 items-center justify-center text-foreground transition-colors hover:text-gold"
+          >
+            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M5 8h14l-1 12H6L5 8ZM9 8V6a3 3 0 0 1 6 0v2" />
+            </svg>
+            {cart.count > 0 && (
+              <span className="absolute right-0.5 top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-gold px-1 text-[10px] font-medium text-background">
+                {cart.count}
+              </span>
+            )}
+          </button>
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? "Cerrar menú" : "Abrir menú"}
           aria-expanded={open}
-          className="-mr-2 flex h-11 w-11 items-center justify-center text-foreground md:hidden"
+          className="flex h-11 w-11 items-center justify-center text-foreground md:hidden"
         >
           <span className="relative block h-3 w-6">
             <span
@@ -90,6 +110,7 @@ export function Navbar() {
             />
           </span>
         </button>
+        </div>
       </nav>
 
     </header>

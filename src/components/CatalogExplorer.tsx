@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { CatalogCard } from "@/components/CatalogCard";
+import { UsageIcon, USAGE_STYLE } from "@/components/UsageBadge";
 import type { Gender, Product, Usage } from "@/data/products";
 
 const GENDER_TABS: { value: Gender | null; label: string }[] = [
@@ -78,10 +79,17 @@ function FilterPanel({
                 type="button"
                 aria-pressed={active}
                 onClick={() => setFilters({ ...filters, usage: active ? null : u })}
-                className={`px-4 py-3 text-[11px] uppercase tracking-[0.25em] transition-colors ${
-                  active ? "bg-gold text-background" : "text-moss hover:text-foreground"
+                className={`flex items-center justify-center gap-2.5 px-4 py-3 text-[11px] uppercase tracking-[0.25em] transition-colors ${
+                  active ? "bg-white/[0.06] text-foreground" : "text-moss hover:text-foreground"
                 } ${u === "Día" ? "border-r border-line" : ""}`}
               >
+                <span
+                  className={`flex h-6 w-6 items-center justify-center rounded-full ${
+                    active ? USAGE_STYLE[u] : "bg-white/10 text-moss"
+                  }`}
+                >
+                  <UsageIcon usage={u} className="h-3.5 w-3.5" />
+                </span>
                 {u}
               </button>
             );

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Jost, Marcellus } from "next/font/google";
+import { CartProvider } from "@/components/CartProvider";
 import "./globals.css";
 
 const marcellus = Marcellus({
@@ -29,7 +30,7 @@ export default function RootLayout({
   return (
     <html lang="es" className={`${marcellus.variable} ${jost.variable} h-full`}>
       <body className="min-h-full bg-background text-foreground antialiased">
-        {children}
+        <CartProvider>{children}</CartProvider>
       </body>
     </html>
   );
