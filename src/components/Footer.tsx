@@ -26,7 +26,7 @@ export function Footer() {
             <p>San Cristóbal, Táchira</p>
             <p>Delivery gratis en el casco de la ciudad</p>
             <p>Envíos nacionales</p>
-            <p className="text-gold/80">Pasarela de pago: próximamente</p>
+            <p className="text-gold/80">Pedidos por WhatsApp</p>
           </div>
         </div>
       </div>

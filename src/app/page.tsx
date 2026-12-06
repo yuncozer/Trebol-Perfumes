@@ -94,13 +94,13 @@ export default function Home() {
             <div className="absolute -right-20 -top-20 h-56 w-56 rounded-full border border-gold/20" />
             <div className="absolute -bottom-16 right-24 h-40 w-40 rounded-full border border-gold/10" />
             <div className="absolute inset-y-0 right-0 w-px bg-gold/15" />
-            <p className="text-[11px] uppercase tracking-[0.4em] text-gold">Próximamente</p>
+            <p className="text-[11px] uppercase tracking-[0.4em] text-gold">Haz tu pedido</p>
             <h2 className="mt-5 max-w-2xl font-display text-4xl leading-tight text-foreground sm:text-5xl">
               Tu próxima fragancia, a un paso de distancia.
             </h2>
             <p className="mt-6 max-w-xl text-base leading-8 text-moss">
               Desde San Cristóbal, Táchira: delivery gratis en el casco de la ciudad y envíos
-              nacionales. La pasarela de pago será incorporada en una próxima etapa.
+              nacionales. Arma tu pedido en el carrito y concrétalo por WhatsApp.
             </p>
             <Link
               href="/catalogo"
