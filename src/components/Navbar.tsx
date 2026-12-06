@@ -36,11 +36,11 @@ export function Navbar() {
             priority
             className="h-10 w-auto sm:h-11"
           />
-          <span className="flex flex-col leading-none">
-            <span className="font-display text-2xl tracking-[0.04em] text-foreground sm:text-[1.7rem]">
+          <span className="flex flex-col items-center leading-none text-[#b98d43]">
+            <span className="font-display text-2xl tracking-[0.04em] sm:text-[1.7rem]">
               Trébol
             </span>
-            <span className="mt-1.5 text-[9px] uppercase tracking-[0.5em] text-moss transition-colors group-hover:text-gold">
+            <span className="mt-1.5 pl-[0.5em] text-[9px] uppercase tracking-[0.5em]">
               Perfumes
             </span>
           </span>

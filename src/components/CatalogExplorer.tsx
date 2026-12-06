@@ -311,8 +311,14 @@ export function CatalogExplorer({ products }: { products: Product[] }) {
         <div>
           <div className="mb-8 flex flex-wrap items-center gap-x-4 gap-y-3">
             <p className="text-[11px] uppercase tracking-[0.3em] text-moss" aria-live="polite">
-              <span className="text-foreground">{filtered.length}</span>{" "}
-              {filtered.length === 1 ? "fragancia" : "fragancias"}
+              {anything ? (
+                <>
+                  <span className="text-foreground">{filtered.length}</span>{" "}
+                  {filtered.length === 1 ? "resultado" : "resultados"}
+                </>
+              ) : (
+                "Toda la colección"
+              )}
             </p>
             {chips.map((c) => (
               <button
@@ -397,7 +403,7 @@ export function CatalogExplorer({ products }: { products: Product[] }) {
                 onClick={() => setDrawer(false)}
                 className="bg-gold py-3.5 text-[11px] uppercase tracking-[0.25em] text-background"
               >
-                Ver {filtered.length} {filtered.length === 1 ? "fragancia" : "fragancias"}
+                {anything ? `Ver ${filtered.length} ${filtered.length === 1 ? "resultado" : "resultados"}` : "Ver colección"}
               </button>
             </div>
           </div>
