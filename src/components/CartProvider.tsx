@@ -8,11 +8,11 @@ import { useExit } from "@/lib/useExit";
 
 const WHATSAPP = "584120727876";
 const STORAGE_KEY = "trebol-cart-v1";
-// Por ahora solo se permite 1 unidad por perfume, hasta tener el stock real del lote.
-// Cuando se conozca la disponibilidad, subir este valor (o leerlo por producto).
-const MAX_QTY = 1;
 
 type Line = { id: string; qty: number };
+
+// El máximo por perfume es el stock disponible de cada referencia.
+const maxFor = (id: string) => products.find((p) => p.id === id)?.stock ?? 0;
 
 type CartCtx = {
   count: number;
@@ -42,7 +42,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       setLines(
         raw
           .filter((l) => products.some((p) => p.id === l.id) && l.qty > 0)
-          .map((l) => ({ ...l, qty: Math.min(MAX_QTY, l.qty) })),
+          .map((l) => ({ ...l, qty: Math.min(maxFor(l.id), l.qty) })),
       );
     } catch {}
     setReady(true);
@@ -66,14 +66,14 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setLines((ls) => {
       const found = ls.find((l) => l.id === id);
       if (!found) return [...ls, { id, qty: 1 }];
-      return ls.map((l) => (l.id === id ? { ...l, qty: Math.min(MAX_QTY, l.qty + 1) } : l));
+      return ls.map((l) => (l.id === id ? { ...l, qty: Math.min(maxFor(id), l.qty + 1) } : l));
     });
     setOpen(true);
   }, []);
 
   const setQty = (id: string, qty: number) =>
     setLines((ls) =>
-      qty <= 0 ? ls.filter((l) => l.id !== id) : ls.map((l) => (l.id === id ? { ...l, qty: Math.min(MAX_QTY, qty) } : l)),
+      qty <= 0 ? ls.filter((l) => l.id !== id) : ls.map((l) => (l.id === id ? { ...l, qty: Math.min(maxFor(id), qty) } : l)),
     );
 
   const items = useMemo(
@@ -148,18 +148,18 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
                         <p className="text-[10px] uppercase tracking-[0.28em] text-moss">{product.brand}</p>
                         <p className="mt-1 font-display text-lg leading-snug text-foreground">{product.name}</p>
                         <div className="mt-auto flex items-center justify-between pt-3">
-                          {MAX_QTY > 1 ? (
+                          {product.stock > 1 ? (
                           <div className="flex items-center border border-line">
                             <button type="button" aria-label="Quitar uno" onClick={() => setQty(product.id, qty - 1)} className="h-8 w-8 text-moss hover:text-foreground">
                               −
                             </button>
                             <span className="w-7 text-center text-sm text-foreground" aria-live="polite">{qty}</span>
-                            <button type="button" aria-label="Agregar uno" onClick={() => setQty(product.id, qty + 1)} disabled={qty >= MAX_QTY} className="h-8 w-8 text-moss hover:text-foreground disabled:opacity-30">
+                            <button type="button" aria-label="Agregar uno" onClick={() => setQty(product.id, qty + 1)} disabled={qty >= product.stock} className="h-8 w-8 text-moss hover:text-foreground disabled:opacity-30">
                               +
                             </button>
                           </div>
                           ) : (
-                            <p className="text-[10px] uppercase tracking-[0.25em] text-moss">1 unidad</p>
+                            <p className="text-[10px] uppercase tracking-[0.25em] text-moss">Última unidad</p>
                           )}
                           <p className="font-display text-lg text-gold">${product.price * qty}</p>
                         </div>

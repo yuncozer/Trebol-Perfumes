@@ -89,6 +89,10 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
                 <p className="font-display text-3xl text-gold">${product.price}</p>
                 <span className="h-4 w-px bg-line" />
                 <p className="text-[11px] uppercase tracking-[0.3em] text-moss">{product.gender}</p>
+                <span className="h-4 w-px bg-line" />
+                <p className="text-[11px] uppercase tracking-[0.3em] text-gold">
+                  {product.stock === 1 ? "Última unidad" : `Quedan ${product.stock} unidades`}
+                </p>
               </div>
 
               <UsageMeter usage={product.usage} />
@@ -96,7 +100,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
               <p className="mt-8 text-base leading-8 text-foreground/80">{product.description}</p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <AddToCartButton id={product.id} />
+                <AddToCartButton id={product.id} stock={product.stock} />
                 <Link
                   href="/catalogo"
                   className="flex items-center justify-center whitespace-nowrap border border-line px-8 py-4 text-[11px] uppercase tracking-[0.3em] text-foreground transition-colors hover:border-gold hover:text-gold"
