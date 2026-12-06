@@ -80,7 +80,7 @@ export function Navbar() {
               <path d="M5 8h14l-1 12H6L5 8ZM9 8V6a3 3 0 0 1 6 0v2" />
             </svg>
             {cart.count > 0 && (
-              <span className="absolute right-0.5 top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-gold px-1 text-[10px] font-medium text-background">
+              <span key={cart.count} className="badge-bump absolute right-0.5 top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-gold px-1 text-[10px] font-medium text-background">
                 {cart.count}
               </span>
             )}
@@ -115,7 +115,7 @@ export function Navbar() {
 
     </header>
     {open && (
-      <div className="fixed inset-x-0 bottom-0 top-20 z-40 flex flex-col overflow-y-auto bg-background px-6 pb-10 pt-8 md:hidden">
+      <div className="fade-bg fixed inset-x-0 bottom-0 top-20 z-40 flex flex-col overflow-y-auto bg-background px-6 pb-10 pt-8 md:hidden">
         <div className="flex flex-1 flex-col justify-center gap-2">
           {links.map((link) => (
             <Link

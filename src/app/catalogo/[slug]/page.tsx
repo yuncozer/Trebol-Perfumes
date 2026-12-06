@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { FadeImage } from "@/components/FadeImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -65,7 +65,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
             <div className="lg:sticky lg:top-28 lg:self-start">
               <div className="relative aspect-square overflow-hidden bg-[#f3efe7] sm:aspect-[4/4.4]">
                 {product.image && (
-                  <Image
+                  <FadeImage
                     src={product.image}
                     alt={`${product.name} de ${product.brand}`}
                     fill

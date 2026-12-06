@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useState } from "react";
+import { useExit } from "@/lib/useExit";
 import { CatalogCard } from "@/components/CatalogCard";
 import { UsageIcon, USAGE_STYLE } from "@/components/UsageBadge";
 import type { Gender, Product, Usage } from "@/data/products";
@@ -183,6 +184,9 @@ export function CatalogExplorer({ products }: { products: Product[] }) {
   const [filters, setFilters] = useState<Filters>(initial);
   const [sort, setSort] = useState("default");
   const [drawer, setDrawer] = useState(false);
+  const drawerExit = useExit(drawer);
+  const deferredQuery = useDeferredValue(filters.query);
+  const stale = deferredQuery !== filters.query;
 
   useEffect(() => {
     document.body.style.overflow = drawer ? "hidden" : "";
@@ -198,7 +202,7 @@ export function CatalogExplorer({ products }: { products: Product[] }) {
   }, [products]);
 
   const filtered = useMemo(() => {
-    const q = normalize(filters.query.trim());
+    const q = normalize(deferredQuery.trim());
     const [lo, hi] = filters.price;
     const list = products.filter(
       (p) =>
@@ -213,7 +217,7 @@ export function CatalogExplorer({ products }: { products: Product[] }) {
     else if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
     else if (sort === "name") list.sort((a, b) => a.name.localeCompare(b.name));
     return list;
-  }, [products, filters, sort]);
+  }, [products, filters, deferredQuery, sort]);
 
   const priceActive = filters.price[0] !== bounds[0] || filters.price[1] !== bounds[1];
   const chips: { key: string; label: string; clear: () => void }[] = [];
@@ -354,7 +358,7 @@ export function CatalogExplorer({ products }: { products: Product[] }) {
           {filtered.length ? (
             <div
               key={`${filters.gender}-${filters.usage}-${filters.brands.join()}-${filters.price.join()}-${filters.query}-${sort}`}
-              className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 xl:grid-cols-3 xl:gap-x-8 xl:gap-y-14"
+              className={`grid grid-cols-2 gap-x-4 gap-y-10 transition-opacity duration-200 sm:gap-x-6 xl:grid-cols-3 xl:gap-x-8 xl:gap-y-14 ${stale ? "opacity-60" : "opacity-100"}`}
             >
               {filtered.map((p, i) => (
                 <CatalogCard key={p.id} product={p} index={i} />
@@ -380,12 +384,12 @@ export function CatalogExplorer({ products }: { products: Product[] }) {
       </div>
 
       {/* Panel de filtros móvil */}
-      {drawer && (
-        <div className="fixed inset-0 z-[60] lg:hidden" role="dialog" aria-modal="true" aria-label="Filtros">
+      {drawerExit.mounted && (
+        <div className={`fixed inset-0 z-[60] lg:hidden ${drawerExit.closing ? "is-closing" : ""}`} role="dialog" aria-modal="true" aria-label="Filtros">
           <button
             type="button"
             aria-label="Cerrar filtros"
-            className="absolute inset-0 bg-black/70"
+            className="fade-bg absolute inset-0 bg-black/70"
             onClick={() => setDrawer(false)}
           />
           <div className="drawer-in absolute inset-x-0 bottom-0 flex max-h-[88vh] flex-col border-t border-gold/30 bg-background">

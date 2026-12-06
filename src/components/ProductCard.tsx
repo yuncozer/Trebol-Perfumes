@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { FadeImage } from "@/components/FadeImage";
 import Link from "next/link";
 import type { Product } from "@/data/products";
 
@@ -7,7 +7,7 @@ export function ProductCard({ product }: { product: Product }) {
     <Link href={`/catalogo/${product.slug}`} className="group block">
       <div className="relative aspect-[4/5] overflow-hidden bg-white">
         {product.image ? (
-          <Image
+          <FadeImage
             src={product.image}
             alt={`${product.name} de ${product.brand}`}
             fill

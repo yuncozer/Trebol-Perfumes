@@ -3,6 +3,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ProductCard } from "@/components/ProductCard";
 import { Hero } from "@/components/Hero";
+import { Reveal } from "@/components/Reveal";
 import { products } from "@/data/products";
 
 const featured = products.filter((p) => p.featured);
@@ -15,6 +16,7 @@ export default function Home() {
         <Hero />
 
         <section id="coleccion" className="mx-auto w-full max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
+          <Reveal>
           <div className="flex flex-col gap-6 border-b border-line pb-10 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="text-[11px] uppercase tracking-[0.4em] text-gold">Selección destacada</p>
@@ -29,15 +31,19 @@ export default function Home() {
               Ver todo el catálogo →
             </Link>
           </div>
+          </Reveal>
           <div className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-            {featured.map((product) => (
-              <ProductCard key={product.id} product={product} />
+            {featured.map((product, i) => (
+              <Reveal key={product.id} delay={i * 120}>
+                <ProductCard product={product} />
+              </Reveal>
             ))}
           </div>
         </section>
 
         <section id="experiencia" className="border-y border-gold/15 bg-[#0a120c]">
           <div className="mx-auto grid w-full max-w-7xl gap-14 px-6 py-24 lg:grid-cols-[0.9fr_1.1fr] lg:px-10 lg:py-32">
+            <Reveal>
             <div>
               <p className="text-[11px] uppercase tracking-[0.4em] text-gold">La experiencia</p>
               <h2 className="mt-5 font-display text-4xl leading-tight sm:text-5xl">
@@ -53,6 +59,8 @@ export default function Home() {
                 <p><span className="text-gold">Cobertura:</span> envíos nacionales</p>
               </div>
             </div>
+            </Reveal>
+            <Reveal delay={150}>
             <div className="grid gap-px bg-gold/15 sm:grid-cols-3">
               {[
                 {
@@ -77,6 +85,7 @@ export default function Home() {
                 </div>
               ))}
             </div>
+            </Reveal>
           </div>
         </section>
 

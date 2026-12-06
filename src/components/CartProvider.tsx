@@ -1,13 +1,16 @@
 "use client";
 
-import Image from "next/image";
+import { FadeImage } from "@/components/FadeImage";
 import Link from "next/link";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { products } from "@/data/products";
+import { useExit } from "@/lib/useExit";
 
 const WHATSAPP = "584120727876";
 const STORAGE_KEY = "trebol-cart-v1";
-const MAX_QTY = 10;
+// Por ahora solo se permite 1 unidad por perfume, hasta tener el stock real del lote.
+// Cuando se conozca la disponibilidad, subir este valor (o leerlo por producto).
+const MAX_QTY = 1;
 
 type Line = { id: string; qty: number };
 
@@ -31,11 +34,16 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [lines, setLines] = useState<Line[]>([]);
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
+  const { mounted, closing } = useExit(open);
 
   useEffect(() => {
     try {
       const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]") as Line[];
-      setLines(raw.filter((l) => products.some((p) => p.id === l.id) && l.qty > 0));
+      setLines(
+        raw
+          .filter((l) => products.some((p) => p.id === l.id) && l.qty > 0)
+          .map((l) => ({ ...l, qty: Math.min(MAX_QTY, l.qty) })),
+      );
     } catch {}
     setReady(true);
   }, []);
@@ -82,7 +90,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const message = [
     "Hola Trébol Perfumes, quisiera concretar la compra de los siguientes perfumes:",
     "",
-    ...items.map((i) => `• ${i.qty} x ${i.product.brand} ${i.product.name} — $${i.product.price * i.qty}`),
+    ...items.map((i) => `• ${i.qty > 1 ? `${i.qty} x ` : ""}${i.product.brand} ${i.product.name} — $${i.product.price * i.qty}`),
     "",
     `Total: $${total}`,
     "",
@@ -98,9 +106,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   return (
     <Ctx.Provider value={value}>
       {children}
-      {open && (
-        <div className="fixed inset-0 z-[70]" role="dialog" aria-modal="true" aria-label="Carrito">
-          <button type="button" aria-label="Cerrar carrito" className="absolute inset-0 bg-black/70" onClick={() => setOpen(false)} />
+      {mounted && (
+        <div className={`fixed inset-0 z-[70] ${closing ? "is-closing" : ""}`} role="dialog" aria-modal="true" aria-label="Carrito">
+          <button type="button" aria-label="Cerrar carrito" className="fade-bg absolute inset-0 bg-black/70" onClick={() => setOpen(false)} />
           <aside className="cart-in absolute inset-y-0 right-0 flex w-full max-w-md flex-col border-l border-gold/30 bg-background">
             <div className="flex items-center justify-between border-b border-line px-6 py-5">
               <p className="font-display text-2xl text-foreground">
@@ -133,13 +141,14 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
                     <li key={product.id} className="flex gap-4 py-5">
                       <Link href={`/catalogo/${product.slug}`} onClick={() => setOpen(false)} className="relative h-24 w-20 shrink-0 bg-[#f3efe7]">
                         {product.image && (
-                          <Image src={product.image} alt="" fill sizes="80px" className="object-contain p-1.5 mix-blend-multiply" />
+                          <FadeImage src={product.image} alt="" fill sizes="80px" className="object-contain p-1.5 mix-blend-multiply" />
                         )}
                       </Link>
                       <div className="flex min-w-0 flex-1 flex-col">
                         <p className="text-[10px] uppercase tracking-[0.28em] text-moss">{product.brand}</p>
                         <p className="mt-1 font-display text-lg leading-snug text-foreground">{product.name}</p>
                         <div className="mt-auto flex items-center justify-between pt-3">
+                          {MAX_QTY > 1 ? (
                           <div className="flex items-center border border-line">
                             <button type="button" aria-label="Quitar uno" onClick={() => setQty(product.id, qty - 1)} className="h-8 w-8 text-moss hover:text-foreground">
                               −
@@ -149,6 +158,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
                               +
                             </button>
                           </div>
+                          ) : (
+                            <p className="text-[10px] uppercase tracking-[0.25em] text-moss">1 unidad</p>
+                          )}
                           <p className="font-display text-lg text-gold">${product.price * qty}</p>
                         </div>
                       </div>
@@ -169,7 +181,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
                     href={waUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-5 flex items-center justify-center gap-3 bg-gold px-6 py-4 text-[11px] uppercase tracking-[0.3em] text-background transition-colors hover:bg-foreground"
+                    className="mt-5 flex items-center justify-center gap-3 bg-gold px-6 py-4 text-[11px] uppercase tracking-[0.3em] text-background transition-all active:scale-[0.98] hover:bg-foreground"
                   >
                     Concretar Compra
                   </a>

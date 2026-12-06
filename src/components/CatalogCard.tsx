@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { FadeImage } from "@/components/FadeImage";
 import Link from "next/link";
 import { UsageBadge } from "@/components/UsageBadge";
 import type { Product } from "@/data/products";
@@ -13,7 +13,7 @@ export function CatalogCard({ product, index }: { product: Product; index: numbe
     >
       <div className="relative aspect-[4/5] overflow-hidden bg-[#f3efe7] ring-1 ring-inset ring-gold/0 transition-all duration-500 group-hover:ring-gold/60">
         {product.image ? (
-          <Image
+          <FadeImage
             src={product.image}
             alt={`${product.name} de ${product.brand}`}
             fill
