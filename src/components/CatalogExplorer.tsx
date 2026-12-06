@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { ProductCard } from "@/components/ProductCard";
-import type { Gender, Product } from "@/data/products";
+import type { Gender, Product, Usage } from "@/data/products";
 
 const PRICE_RANGES = [
   { label: "Todos", min: 0, max: Infinity },
@@ -13,6 +13,7 @@ const PRICE_RANGES = [
 ];
 
 const GENDERS: Gender[] = ["Dama", "Caballero", "Unisex"];
+const USAGES: Usage[] = ["Día", "Noche"];
 
 const SORTS = [
   { value: "default", label: "Destacados" },
@@ -61,6 +62,7 @@ function FilterGroup({ label, children }: { label: string; children: React.React
 export function CatalogExplorer({ products }: { products: Product[] }) {
   const [query, setQuery] = useState("");
   const [gender, setGender] = useState<Gender | null>(null);
+  const [usage, setUsage] = useState<Usage | null>(null);
   const [brand, setBrand] = useState<string | null>(null);
   const [priceIdx, setPriceIdx] = useState(0);
   const [sort, setSort] = useState("default");
@@ -77,6 +79,7 @@ export function CatalogExplorer({ products }: { products: Product[] }) {
       (p) =>
         (!q || normalize(`${p.brand} ${p.name}`).includes(q)) &&
         (!gender || p.gender === gender) &&
+        (!usage || p.usage === usage) &&
         (!brand || p.brand === brand) &&
         p.price >= min &&
         p.price <= max,
@@ -85,12 +88,13 @@ export function CatalogExplorer({ products }: { products: Product[] }) {
     else if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
     else if (sort === "name") list.sort((a, b) => a.name.localeCompare(b.name));
     return list;
-  }, [products, query, gender, brand, priceIdx, sort]);
+  }, [products, query, gender, usage, brand, priceIdx, sort]);
 
-  const hasFilters = query || gender || brand || priceIdx !== 0;
+  const hasFilters = query || gender || usage || brand || priceIdx !== 0;
   const clear = () => {
     setQuery("");
     setGender(null);
+    setUsage(null);
     setBrand(null);
     setPriceIdx(0);
   };
@@ -106,11 +110,18 @@ export function CatalogExplorer({ products }: { products: Product[] }) {
           aria-label="Buscar perfume"
           className="w-full border border-line bg-transparent px-5 py-4 text-base text-foreground placeholder:text-moss/70 focus:border-gold focus:outline-none"
         />
-        <div className="grid gap-8 md:grid-cols-2">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           <FilterGroup label="Género">
             {GENDERS.map((g) => (
               <Chip key={g} active={gender === g} onClick={() => setGender(gender === g ? null : g)}>
                 {g}
+              </Chip>
+            ))}
+          </FilterGroup>
+          <FilterGroup label="Uso">
+            {USAGES.map((u) => (
+              <Chip key={u} active={usage === u} onClick={() => setUsage(usage === u ? null : u)}>
+                {u}
               </Chip>
             ))}
           </FilterGroup>

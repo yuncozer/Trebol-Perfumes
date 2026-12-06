@@ -20,7 +20,7 @@ export function ProductCard({ product }: { product: Product }) {
           </div>
         )}
         <p className="absolute left-4 top-4 text-[10px] uppercase tracking-[0.35em] text-black/60">
-          {product.gender}
+          {product.gender} · {product.usage}
         </p>
       </div>
       <div className="flex items-start justify-between gap-4 border-b border-line py-5">
