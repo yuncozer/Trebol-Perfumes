@@ -4,21 +4,24 @@ import type { Product } from "@/data/products";
 export function ProductCard({ product }: { product: Product }) {
   return (
     <article className="group">
-      <div className="relative aspect-[4/5] overflow-hidden bg-forest-deep">
+      <div className="relative aspect-[4/5] overflow-hidden bg-white">
         {product.image ? (
           <Image
             src={product.image}
             alt={`${product.name} de ${product.brand}`}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            className="object-contain p-4 transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           />
         ) : (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 border border-gold/15 bg-[radial-gradient(ellipse_at_center,rgba(13,82,21,0.35),rgba(8,8,8,0)_70%)] px-6 text-center">
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-forest-deep px-6 text-center">
             <p className="text-[11px] uppercase tracking-[0.35em] text-gold">{product.brand}</p>
             <p className="font-display text-3xl text-foreground/90">{product.name}</p>
           </div>
         )}
+        <p className="absolute left-4 top-4 text-[10px] uppercase tracking-[0.35em] text-black/60">
+          {product.gender}
+        </p>
       </div>
       <div className="flex items-start justify-between gap-4 border-b border-line py-5">
         <div>
