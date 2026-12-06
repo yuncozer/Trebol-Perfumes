@@ -18,7 +18,7 @@ export const products: Product[] = [
   { id: "2", brand: "Bharara", name: "King", price: 85, gender: "Caballero", usage: "Día", image: "/products/2.jpg", featured: true },
   { id: "3", brand: "Rasasi", name: "Hawas Ice", price: 85, gender: "Caballero", usage: "Día", image: "/products/3.jpg", featured: true },
   { id: "4", brand: "Rasasi", name: "Hawas Malibu", price: 85, gender: "Caballero", usage: "Día", image: "/products/4.jpg" },
-  { id: "5", brand: "Dumont", name: "Nitro White Intensely", price: 80, gender: "Caballero", usage: "Noche" },
+  { id: "5", brand: "Dumont", name: "Nitro White Intensely", price: 80, gender: "Caballero", usage: "Noche", image: "/products/5.jpg" },
   { id: "6", brand: "French Avenue", name: "Aether Extrait", price: 80, gender: "Unisex", usage: "Día", image: "/products/6.jpg" },
   { id: "7", brand: "Dumont", name: "Nitro Gold Extrait", price: 75, gender: "Unisex", usage: "Noche", image: "/products/7.jpg" },
   { id: "8", brand: "Dumont", name: "Nitro Red Intensely", price: 75, gender: "Caballero", usage: "Noche", image: "/products/8.jpg" },
