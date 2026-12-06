@@ -14,22 +14,21 @@ export default function CatalogoPage() {
     <div className="min-h-full bg-background">
       <Navbar />
       <main className="pt-20">
-        <section className="border-b border-gold/15 bg-[radial-gradient(ellipse_at_top,rgba(13,82,21,0.28),rgba(8,8,8,0)_68%)]">
-          <div className="mx-auto w-full max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
-            <p className="text-[11px] uppercase tracking-[0.45em] text-gold">Catálogo</p>
-            <h1 className="mt-6 max-w-3xl font-display text-5xl leading-[0.95] text-foreground sm:text-6xl lg:text-7xl">
-              Fragancias con identidad propia.
+        <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_top,rgba(13,82,21,0.28),rgba(8,8,8,0)_68%)]">
+          <div className="mx-auto w-full max-w-7xl px-6 pb-10 pt-14 text-center lg:px-10 lg:pb-14 lg:pt-20">
+            <p className="text-[11px] uppercase tracking-[0.5em] text-gold">Colección {products.length} fragancias</p>
+            <h1 className="mx-auto mt-6 max-w-3xl font-display text-5xl leading-[1] text-foreground sm:text-6xl lg:text-7xl">
+              El arte de elegir tu firma.
             </h1>
-            <p className="mt-8 max-w-xl text-base leading-8 text-moss">
-              Una selección cuidada de perfumes al detal. Desde San Cristóbal, Táchira, con
+            <span className="mx-auto mt-8 block h-px w-16 bg-gold/60" />
+            <p className="mx-auto mt-8 max-w-xl text-base leading-8 text-moss">
+              Perfumes árabes y de nicho seleccionados uno a uno. Desde San Cristóbal, Táchira, con
               delivery gratis en el casco de la ciudad y envíos nacionales.
             </p>
           </div>
         </section>
 
-        <section className="mx-auto w-full max-w-7xl px-6 py-16 lg:px-10 lg:py-20">
-          <CatalogExplorer products={products} />
-        </section>
+        <CatalogExplorer products={products} />
       </main>
       <Footer />
     </div>
