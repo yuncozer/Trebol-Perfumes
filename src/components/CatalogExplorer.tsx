@@ -232,7 +232,7 @@ export function CatalogExplorer({ products }: { products: Product[] }) {
     <>
       {/* Pestañas de género */}
       <nav aria-label="Género" className="border-b border-line">
-        <div className="mx-auto flex w-full max-w-7xl gap-8 overflow-x-auto px-6 lg:gap-12 lg:px-10">
+        <div className="mx-auto flex w-full max-w-7xl justify-between gap-4 overflow-x-auto px-5 sm:justify-start sm:gap-8 sm:px-6 lg:gap-12 lg:px-10">
           {GENDER_TABS.map((t) => {
             const active = filters.gender === t.value;
             return (
@@ -241,7 +241,7 @@ export function CatalogExplorer({ products }: { products: Product[] }) {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setFilters({ ...filters, gender: t.value })}
-                className={`relative shrink-0 py-5 text-[12px] uppercase tracking-[0.3em] transition-colors ${
+                className={`relative shrink-0 py-4 text-[11px] uppercase tracking-[0.2em] transition-colors sm:py-5 sm:text-[12px] sm:tracking-[0.3em] ${
                   active ? "text-gold" : "text-moss hover:text-foreground"
                 }`}
               >
@@ -266,7 +266,7 @@ export function CatalogExplorer({ products }: { products: Product[] }) {
               type="search"
               value={filters.query}
               onChange={(e) => setFilters({ ...filters, query: e.target.value })}
-              placeholder="Buscar perfume o casa"
+              placeholder="Buscar perfume"
               aria-label="Buscar perfume"
               className="w-full border border-line bg-white/[0.02] py-3 pl-11 pr-4 text-sm text-foreground placeholder:text-moss/70 transition-colors focus:border-gold focus:outline-none"
             />

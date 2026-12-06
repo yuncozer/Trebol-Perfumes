@@ -1,4 +1,5 @@
-﻿import type { Metadata } from "next";
+﻿import Image from "next/image";
+import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CatalogExplorer } from "@/components/CatalogExplorer";
@@ -16,6 +17,7 @@ export default function CatalogoPage() {
       <main className="pt-20">
         <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_top,rgba(13,82,21,0.28),rgba(8,8,8,0)_68%)]">
           <div className="mx-auto w-full max-w-7xl px-6 pb-10 pt-14 text-center lg:px-10 lg:pb-14 lg:pt-20">
+            <Image src="/logo-mark.png" alt="" width={221} height={260} className="mx-auto mb-6 h-14 w-auto" />
             <p className="text-[11px] uppercase tracking-[0.5em] text-gold">Colección {products.length} fragancias</p>
             <h1 className="mx-auto mt-6 max-w-3xl font-display text-5xl leading-[1] text-foreground sm:text-6xl lg:text-7xl">
               El arte de elegir tu firma.

@@ -1,11 +1,12 @@
-﻿import Link from "next/link";
+﻿import Image from "next/image";
+import Link from "next/link";
 
 export function Footer() {
   return (
     <footer className="border-t border-gold/20 bg-black/40">
-      <div className="mx-auto grid w-full max-w-7xl gap-10 px-6 py-16 lg:grid-cols-[1.2fr_1fr_1fr] lg:px-10">
+      <div className="mx-auto grid w-full max-w-7xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr] lg:py-16 lg:px-10">
         <div>
-          <p className="font-display text-3xl text-foreground">Trébol Perfumes</p>
+          <Image src="/logo-full.png" alt="Trébol Perfumes" width={720} height={629} className="h-auto w-44 sm:w-52" />
           <p className="mt-4 max-w-sm text-sm leading-7 text-moss">
             Perfumería al detal con una curaduría sobria, elegante y pensada para quienes buscan
             dejar una impresión duradera.
