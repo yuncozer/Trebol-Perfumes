@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { Product } from "@/data/products";
 
 function Sun() {
@@ -20,9 +21,11 @@ function Moon() {
 
 export function CatalogCard({ product, index }: { product: Product; index: number }) {
   return (
-    <article
-      className="card-in group flex flex-col"
+    <Link
+      href={`/catalogo/${product.slug}`}
+      className="card-in group flex flex-col focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-gold"
       style={{ animationDelay: `${Math.min(index, 9) * 55}ms` }}
+      aria-label={`Ver ${product.brand} ${product.name}`}
     >
       <div className="relative aspect-[4/5] overflow-hidden bg-[#f3efe7] ring-1 ring-inset ring-gold/0 transition-all duration-500 group-hover:ring-gold/60">
         {product.image ? (
@@ -59,6 +62,6 @@ export function CatalogCard({ product, index }: { product: Product; index: numbe
           <p className="text-[10px] uppercase tracking-[0.25em] text-moss">{product.gender}</p>
         </div>
       </div>
-    </article>
+    </Link>
   );
 }

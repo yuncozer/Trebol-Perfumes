@@ -1,0 +1,154 @@
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import { CatalogCard } from "@/components/CatalogCard";
+import { getProduct, products } from "@/data/products";
+
+type Params = { slug: string };
+
+export function generateStaticParams() {
+  return products.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+  const product = getProduct((await params).slug);
+  if (!product) return {};
+  return {
+    title: `${product.brand} ${product.name} | Trébol Perfumes`,
+    description: product.description,
+  };
+}
+
+function NoteRow({ label, notes }: { label: string; notes?: string[] }) {
+  if (!notes?.length) return null;
+  return (
+    <div className="grid gap-3 border-t border-line py-5 sm:grid-cols-[130px_1fr] sm:gap-6">
+      <p className="text-[10px] uppercase tracking-[0.35em] text-gold">{label}</p>
+      <ul className="flex flex-wrap gap-2">
+        {notes.map((n) => (
+          <li key={n} className="border border-line px-3 py-1.5 text-sm text-foreground/90">
+            {n}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default async function ProductPage({ params }: { params: Promise<Params> }) {
+  const product = getProduct((await params).slug);
+  if (!product) notFound();
+
+  const { top, heart, base, key } = product.notes;
+  const related = [
+    ...products.filter((p) => p.id !== product.id && p.brand === product.brand),
+    ...products.filter((p) => p.id !== product.id && p.brand !== product.brand && p.gender === product.gender),
+  ].slice(0, 4);
+
+  return (
+    <div className="min-h-full bg-background">
+      <Navbar />
+      <main className="pt-20">
+        <div className="mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-10">
+          <nav aria-label="Ruta" className="py-6 text-[10px] uppercase tracking-[0.3em] text-moss">
+            <Link href="/catalogo" className="transition-colors hover:text-gold">
+              ← Catálogo
+            </Link>
+          </nav>
+
+          <div className="grid gap-10 pb-16 lg:grid-cols-2 lg:gap-16 lg:pb-24">
+            <div className="lg:sticky lg:top-28 lg:self-start">
+              <div className="relative aspect-square overflow-hidden bg-[#f3efe7] sm:aspect-[4/4.4]">
+                {product.image && (
+                  <Image
+                    src={product.image}
+                    alt={`${product.name} de ${product.brand}`}
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-contain p-8 mix-blend-multiply sm:p-12"
+                  />
+                )}
+                <span className="absolute left-4 top-4 bg-background/85 px-3 py-1.5 text-[9px] uppercase tracking-[0.25em] text-gold backdrop-blur-sm">
+                  {product.usage}
+                </span>
+              </div>
+            </div>
+
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.4em] text-gold">{product.brand}</p>
+              <h1 className="mt-4 font-display text-4xl leading-[1.05] text-foreground sm:text-5xl">
+                {product.name}
+              </h1>
+              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <p className="font-display text-3xl text-gold">${product.price}</p>
+                <span className="h-4 w-px bg-line" />
+                <p className="text-[11px] uppercase tracking-[0.3em] text-moss">{product.gender}</p>
+                <span className="h-4 w-px bg-line" />
+                <p className="text-[11px] uppercase tracking-[0.3em] text-moss">Uso {product.usage.toLowerCase()}</p>
+              </div>
+
+              <p className="mt-8 text-base leading-8 text-foreground/80">{product.description}</p>
+
+              <section className="mt-12" aria-labelledby="piramide">
+                <h2 id="piramide" className="mb-5 font-display text-2xl text-foreground">
+                  Notas olfativas
+                </h2>
+                <NoteRow label="Salida" notes={top} />
+                <NoteRow label="Corazón" notes={heart} />
+                <NoteRow label="Fondo" notes={base} />
+                <NoteRow label="Destacadas" notes={key} />
+                <div className="border-t border-line" />
+              </section>
+
+              <section className="mt-12" aria-labelledby="acordes">
+                <h2 id="acordes" className="font-display text-2xl text-foreground">
+                  Acordes principales
+                </h2>
+                <p className="mt-2 text-xs text-moss">Perfil aproximado según sus notas.</p>
+                <ul className="mt-6 space-y-1.5">
+                  {product.accords.map((a) => (
+                    <li
+                      key={a.name}
+                      className="flex h-9 items-center justify-center text-[13px] font-medium text-black/80"
+                      style={{ width: `${a.strength}%`, backgroundColor: a.color }}
+                    >
+                      {a.name}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
+              <div className="mt-12 flex flex-col gap-3 border border-line px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-sm text-moss">Entrega gratis en el casco de San Cristóbal</p>
+                <Link
+                  href="/catalogo"
+                  className="text-[11px] uppercase tracking-[0.3em] text-gold transition-colors hover:text-foreground"
+                >
+                  Seguir viendo
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {related.length > 0 && (
+          <section className="border-t border-line">
+            <div className="mx-auto w-full max-w-7xl px-5 py-16 sm:px-6 lg:px-10 lg:py-20">
+              <p className="text-[11px] uppercase tracking-[0.4em] text-gold">Te puede interesar</p>
+              <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
+                {related.map((p, i) => (
+                  <CatalogCard key={p.id} product={p} index={i} />
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+      </main>
+      <Footer />
+    </div>
+  );
+}

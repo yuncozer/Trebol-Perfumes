@@ -1,9 +1,10 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { Product } from "@/data/products";
 
 export function ProductCard({ product }: { product: Product }) {
   return (
-    <article className="group">
+    <Link href={`/catalogo/${product.slug}`} className="group block">
       <div className="relative aspect-[4/5] overflow-hidden bg-white">
         {product.image ? (
           <Image
@@ -30,6 +31,6 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
         <p className="pt-1 font-display text-xl text-gold">${product.price}</p>
       </div>
-    </article>
+    </Link>
   );
 }
