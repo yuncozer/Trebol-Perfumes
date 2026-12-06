@@ -1,5 +1,6 @@
 ﻿import Image from "next/image";
 import Link from "next/link";
+import { CONTACT } from "@/data/contact";
 
 export function Footer() {
   return (
@@ -17,16 +18,27 @@ export function Footer() {
           <div className="mt-5 flex flex-col gap-3 text-sm text-moss">
             <Link href="/" className="transition-colors hover:text-gold">Inicio</Link>
             <Link href="/catalogo" className="transition-colors hover:text-gold">Catálogo</Link>
-            <a href="#experiencia" className="transition-colors hover:text-gold">Experiencia</a>
+            <Link href="/#experiencia" className="transition-colors hover:text-gold">Experiencia</Link>
+            <Link href="/contacto" className="transition-colors hover:text-gold">Contacto</Link>
           </div>
         </div>
         <div>
           <p className="text-[11px] uppercase tracking-[0.3em] text-gold">Contacto</p>
           <div className="mt-5 flex flex-col gap-3 text-sm text-moss">
-            <p>San Cristóbal, Táchira</p>
-            <p>Delivery gratis en el casco de la ciudad</p>
-            <p>Envíos nacionales</p>
-            <p className="text-gold/80">Pedidos por WhatsApp</p>
+            <a
+              href={CONTACT.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-gold"
+            >
+              WhatsApp · {CONTACT.whatsappLabel}
+            </a>
+            <a href={`mailto:${CONTACT.email}`} className="transition-colors hover:text-gold">
+              {CONTACT.email}
+            </a>
+            <p>{CONTACT.city}</p>
+            <p>Domicilio gratis en San Cristóbal</p>
+            <p>Envíos a nivel nacional · Pago contra entrega</p>
           </div>
         </div>
       </div>

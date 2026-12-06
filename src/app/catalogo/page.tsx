@@ -24,8 +24,7 @@ export default function CatalogoPage() {
             </h1>
             <span className="mx-auto mt-8 block h-px w-16 bg-gold/60" />
             <p className="mx-auto mt-8 max-w-xl text-base leading-8 text-moss">
-              Perfumes árabes y de nicho seleccionados uno a uno. Desde San Cristóbal, Táchira, con
-              delivery gratis en el casco de la ciudad y envíos nacionales.
+              Envíos a nivel nacional, domicilio gratis en San Cristóbal y pago contra entrega.
             </p>
           </div>
         </section>

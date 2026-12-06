@@ -207,7 +207,7 @@ export function CatalogExplorer({ products }: { products: Product[] }) {
     const list = products.filter(
       (p) =>
         (!q || normalize(`${p.brand} ${p.name}`).includes(q)) &&
-        (!filters.gender || p.gender === filters.gender) &&
+        (!filters.gender || p.gender === filters.gender || p.gender === "Unisex") &&
         (!filters.usage || p.usage === filters.usage) &&
         (!filters.brands.length || filters.brands.includes(p.brand)) &&
         p.price >= lo &&
@@ -330,6 +330,9 @@ export function CatalogExplorer({ products }: { products: Product[] }) {
                 </>
               ) : (
                 "Toda la colección"
+              )}
+              {filters.gender && filters.gender !== "Unisex" && (
+                <span className="ml-3 normal-case tracking-[0.05em] text-moss/80">· incluye unisex</span>
               )}
             </p>
             {chips.map((c) => (

@@ -9,6 +9,7 @@ const links = [
   { href: "/#coleccion", label: "Colección" },
   { href: "/#experiencia", label: "Experiencia" },
   { href: "/catalogo", label: "Catálogo" },
+  { href: "/contacto", label: "Contacto" },
 ];
 
 export function Navbar() {
