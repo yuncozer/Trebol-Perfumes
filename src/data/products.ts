@@ -29,6 +29,8 @@ export type Product = {
   accords: Accord[];
   image?: string;
   featured?: boolean;
+  /** Última modificación (viene de la base de datos). */
+  updatedAt?: string;
 };
 
 export const products: Product[] = [

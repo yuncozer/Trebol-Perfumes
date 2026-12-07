@@ -4,12 +4,18 @@ import { Footer } from "@/components/Footer";
 import { ProductCard } from "@/components/ProductCard";
 import { Hero } from "@/components/Hero";
 import { Reveal } from "@/components/Reveal";
+import type { Metadata } from "next";
 import { getProducts } from "@/lib/catalog";
+import { JsonLd } from "@/components/JsonLd";
+import { storeJsonLd, websiteJsonLd } from "@/lib/seo";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function Home() {
   const featured = (await getProducts()).filter((p) => p.featured);
   return (
     <div className="min-h-full bg-background">
+      <JsonLd data={[storeJsonLd(), websiteJsonLd()]} />
       <Navbar />
       <main>
         <Hero />

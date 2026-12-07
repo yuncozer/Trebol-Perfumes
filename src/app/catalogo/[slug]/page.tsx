@@ -11,7 +11,8 @@ import { UsageBadge, UsageMeter } from "@/components/UsageBadge";
 import { ProductPlaceholder, SoldOutBadge } from "@/components/ProductPlaceholder";
 import { isSoldOut } from "@/data/products";
 import { getProductBySlug, getProducts } from "@/lib/catalog";
-import { DEFAULT_OG_IMAGE, shareMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { DEFAULT_OG_IMAGE, breadcrumbJsonLd, productJsonLd, productSeo, shareMetadata } from "@/lib/seo";
 import { CONTACT } from "@/data/contact";
 
 type Params = { slug: string };
@@ -23,16 +24,13 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const product = await getProductBySlug((await params).slug);
   if (!product) return {};
-  const title = `${product.brand} ${product.name} | Trébol Perfumes`;
-  const lead = isSoldOut(product) ? "Agotado" : product.price != null ? `$${product.price}` : "";
-  const text = product.description.length > 150 ? `${product.description.slice(0, 147).trimEnd()}…` : product.description;
-  const description = [lead, text].filter(Boolean).join(" · ");
+  const { title, description, shareDescription } = productSeo(product);
   return {
     title,
-    description: product.description,
+    description,
     ...shareMetadata({
-      title,
-      description,
+      title: `${product.brand} ${product.name} | Trébol Perfumes`,
+      description: shareDescription,
       path: `/catalogo/${product.slug}`,
       image: product.image
         ? { url: product.image, width: 900, height: 900, alt: `${product.brand} ${product.name}` }
@@ -76,6 +74,17 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
 
   return (
     <div className="min-h-full bg-background">
+      <JsonLd
+        data={[
+          // Google exige precio en la ficha de producto; sin precio solo va la ruta.
+          ...(product.price != null ? [productJsonLd(product)] : []),
+          breadcrumbJsonLd([
+            { name: "Inicio", path: "/" },
+            { name: "Catálogo", path: "/catalogo" },
+            { name: `${product.brand} ${product.name}`, path: `/catalogo/${product.slug}` },
+          ]),
+        ]}
+      />
       <Navbar />
       <main className="pt-20">
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-10">

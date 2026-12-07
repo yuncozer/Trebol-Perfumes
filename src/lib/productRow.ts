@@ -17,6 +17,7 @@ export type ProductRow = {
   image: string | null;
   featured: boolean;
   sort_order: number;
+  updated_at?: string;
 };
 
 export function fromRow(r: ProductRow): Product {
@@ -35,5 +36,6 @@ export function fromRow(r: ProductRow): Product {
     accords: r.accords ?? [],
     image: r.image ?? undefined,
     featured: r.featured || undefined,
+    updatedAt: r.updated_at,
   };
 }

@@ -1,13 +1,14 @@
 import Image from "next/image";
 import type { Metadata } from "next";
-import { shareMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { shareMetadata, storeJsonLd } from "@/lib/seo";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { CONTACT } from "@/data/contact";
 
 export const metadata: Metadata = {
-  title: "Contacto | Trébol Perfumes",
+  title: "Contacto",
   description: "Escríbenos por WhatsApp o correo. Envíos a nivel nacional, domicilio gratis en San Cristóbal y pago contra entrega.",
   ...shareMetadata({
     title: "Contacto | Trébol Perfumes",
@@ -25,6 +26,7 @@ const INFO = [
 export default function ContactoPage() {
   return (
     <div className="min-h-full bg-background">
+      <JsonLd data={storeJsonLd()} />
       <Navbar />
       <main className="pt-20">
         <section className="bg-[radial-gradient(ellipse_at_top,rgba(13,82,21,0.28),rgba(8,8,8,0)_68%)]">

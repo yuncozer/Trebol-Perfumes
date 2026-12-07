@@ -16,16 +16,19 @@ const jost = Jost({
   subsets: ["latin"],
 });
 
+const title = "Trébol Perfumes | Perfumes árabes en San Cristóbal, Venezuela";
 const description =
-  "Tienda online de perfumería al detal en Venezuela. Fragancias selectas, experiencia sofisticada y atención personalizada.";
+  "Perfumería al detal en San Cristóbal, Táchira: perfumes árabes de Lattafa, Armaf, Rasasi, Afnan y más. Envíos a toda Venezuela y pago contra entrega.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Trébol Perfumes | Perfumería al detal",
+  title: { default: title, template: "%s | Trébol Perfumes" },
   description,
+  applicationName: "Trébol Perfumes",
+  formatDetection: { telephone: false, email: false, address: false },
   // Sin canonical aquí: cada página define el suyo (si no, todas heredarían “/”).
   ...(({ alternates: _a, ...rest }) => (void _a, rest))(
-    shareMetadata({ title: "Trébol Perfumes | Perfumería al detal", description, path: "/" }),
+    shareMetadata({ title, description, path: "/" }),
   ),
 };
 

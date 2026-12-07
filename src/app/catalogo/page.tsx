@@ -6,11 +6,13 @@ import { Suspense } from "react";
 import { CatalogExplorer } from "@/components/CatalogExplorer";
 import { CatalogExplorerFromUrl } from "@/components/CatalogExplorerFromUrl";
 import { getProducts } from "@/lib/catalog";
-import { shareMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbJsonLd, itemListJsonLd, shareMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Catálogo | Trébol Perfumes",
-  description: "Explora nuestra curaduría de fragancias selectas.",
+  title: "Catálogo de perfumes árabes para hombre, mujer y unisex",
+  description:
+    "Perfumes de Lattafa, Armaf, Rasasi, Afnan, French Avenue y más. Filtra por precio, casa y ocasión. Envíos a toda Venezuela y pago contra entrega.",
   ...shareMetadata({
     title: "Catálogo | Trébol Perfumes",
     description: "Fragancias selectas. Envíos a nivel nacional, domicilio gratis en San Cristóbal y pago contra entrega.",
@@ -22,6 +24,15 @@ export default async function CatalogoPage() {
   const products = await getProducts();
   return (
     <div className="min-h-full bg-background">
+      <JsonLd
+        data={[
+          itemListJsonLd(products),
+          breadcrumbJsonLd([
+            { name: "Inicio", path: "/" },
+            { name: "Catálogo", path: "/catalogo" },
+          ]),
+        ]}
+      />
       <Navbar />
       <main className="pt-20">
         <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_top,rgba(13,82,21,0.28),rgba(8,8,8,0)_68%)]">
