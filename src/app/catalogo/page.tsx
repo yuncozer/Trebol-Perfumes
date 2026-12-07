@@ -6,10 +6,16 @@ import { Suspense } from "react";
 import { CatalogExplorer } from "@/components/CatalogExplorer";
 import { CatalogExplorerFromUrl } from "@/components/CatalogExplorerFromUrl";
 import { getProducts } from "@/lib/catalog";
+import { shareMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Catálogo | Trébol Perfumes",
   description: "Explora nuestra curaduría de fragancias selectas.",
+  ...shareMetadata({
+    title: "Catálogo | Trébol Perfumes",
+    description: "Fragancias selectas. Envíos a nivel nacional, domicilio gratis en San Cristóbal y pago contra entrega.",
+    path: "/catalogo",
+  }),
 };
 
 export default async function CatalogoPage() {

@@ -11,6 +11,7 @@ import { UsageBadge, UsageMeter } from "@/components/UsageBadge";
 import { ProductPlaceholder, SoldOutBadge } from "@/components/ProductPlaceholder";
 import { isSoldOut } from "@/data/products";
 import { getProductBySlug, getProducts } from "@/lib/catalog";
+import { DEFAULT_OG_IMAGE, shareMetadata } from "@/lib/seo";
 import { CONTACT } from "@/data/contact";
 
 type Params = { slug: string };
@@ -22,9 +23,21 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const product = await getProductBySlug((await params).slug);
   if (!product) return {};
+  const title = `${product.brand} ${product.name} | Trébol Perfumes`;
+  const lead = isSoldOut(product) ? "Agotado" : product.price != null ? `$${product.price}` : "";
+  const text = product.description.length > 150 ? `${product.description.slice(0, 147).trimEnd()}…` : product.description;
+  const description = [lead, text].filter(Boolean).join(" · ");
   return {
-    title: `${product.brand} ${product.name} | Trébol Perfumes`,
+    title,
     description: product.description,
+    ...shareMetadata({
+      title,
+      description,
+      path: `/catalogo/${product.slug}`,
+      image: product.image
+        ? { url: product.image, width: 900, height: 900, alt: `${product.brand} ${product.name}` }
+        : DEFAULT_OG_IMAGE,
+    }),
   };
 }
 

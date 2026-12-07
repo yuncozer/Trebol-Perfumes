@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Jost, Marcellus } from "next/font/google";
 import { CartProvider } from "@/components/CartProvider";
 import { getCartProducts } from "@/lib/catalog";
+import { SITE_URL, shareMetadata } from "@/lib/seo";
 import "./globals.css";
 
 const marcellus = Marcellus({
@@ -15,10 +16,17 @@ const jost = Jost({
   subsets: ["latin"],
 });
 
+const description =
+  "Tienda online de perfumería al detal en Venezuela. Fragancias selectas, experiencia sofisticada y atención personalizada.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Trébol Perfumes | Perfumería al detal",
-  description:
-    "Tienda online de perfumería al detal en Venezuela. Fragancias selectas, experiencia sofisticada y atención personalizada.",
+  description,
+  // Sin canonical aquí: cada página define el suyo (si no, todas heredarían “/”).
+  ...(({ alternates: _a, ...rest }) => (void _a, rest))(
+    shareMetadata({ title: "Trébol Perfumes | Perfumería al detal", description, path: "/" }),
+  ),
 };
 
 export const viewport: Viewport = {

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Metadata } from "next";
+import { shareMetadata } from "@/lib/seo";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
@@ -8,6 +9,11 @@ import { CONTACT } from "@/data/contact";
 export const metadata: Metadata = {
   title: "Contacto | Trébol Perfumes",
   description: "Escríbenos por WhatsApp o correo. Envíos a nivel nacional, domicilio gratis en San Cristóbal y pago contra entrega.",
+  ...shareMetadata({
+    title: "Contacto | Trébol Perfumes",
+    description: "Escríbenos por WhatsApp o correo. Envíos a nivel nacional, domicilio gratis en San Cristóbal y pago contra entrega.",
+    path: "/contacto",
+  }),
 };
 
 const INFO = [
