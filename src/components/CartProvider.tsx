@@ -3,7 +3,7 @@
 import { FadeImage } from "@/components/FadeImage";
 import Link from "next/link";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { products } from "@/data/products";
+import type { CartProduct } from "@/lib/catalog";
 import { useExit } from "@/lib/useExit";
 
 const WHATSAPP = "584120727876";
@@ -11,8 +11,6 @@ const STORAGE_KEY = "trebol-cart-v1";
 
 type Line = { id: string; qty: number };
 
-// El máximo por perfume es el stock disponible de cada referencia.
-const maxFor = (id: string) => products.find((p) => p.id === id)?.stock ?? 0;
 
 type CartCtx = {
   count: number;
@@ -30,7 +28,15 @@ export function useCart() {
   return c;
 }
 
-export function CartProvider({ children }: { children: React.ReactNode }) {
+export function CartProvider({
+  products,
+  children,
+}: {
+  products: CartProduct[];
+  children: React.ReactNode;
+}) {
+  // El máximo por perfume es el stock disponible de cada referencia.
+  const maxFor = useCallback((id: string) => products.find((p) => p.id === id)?.stock ?? 0, [products]);
   const [lines, setLines] = useState<Line[]>([]);
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
@@ -46,6 +52,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       );
     } catch {}
     setReady(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -70,7 +77,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       return ls.map((l) => (l.id === id ? { ...l, qty: Math.min(maxFor(id), l.qty + 1) } : l));
     });
     setOpen(true);
-  }, []);
+  }, [maxFor]);
 
   const setQty = (id: string, qty: number) =>
     setLines((ls) =>
@@ -81,9 +88,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     () =>
       lines.flatMap((l) => {
         const product = products.find((p) => p.id === l.id);
-        return product ? [{ product, qty: l.qty }] : [];
-      }),
-    [lines],
+        return product ? [{ product, qty: Math.min(l.qty, product.stock) }] : [];
+      }).filter((i) => i.qty > 0),
+    [lines, products],
   );
   const count = items.reduce((n, i) => n + i.qty, 0);
   const total = items.reduce((n, i) => n + i.qty * (i.product.price ?? 0), 0);

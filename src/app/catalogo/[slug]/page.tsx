@@ -8,17 +8,18 @@ import { CatalogCard } from "@/components/CatalogCard";
 import { AddToCartButton } from "@/components/AddToCartButton";
 import { UsageBadge, UsageMeter } from "@/components/UsageBadge";
 import { ProductPlaceholder, SoldOutBadge } from "@/components/ProductPlaceholder";
-import { getProduct, isSoldOut, products } from "@/data/products";
+import { isSoldOut } from "@/data/products";
+import { getProductBySlug, getProducts } from "@/lib/catalog";
 import { CONTACT } from "@/data/contact";
 
 type Params = { slug: string };
 
-export function generateStaticParams() {
-  return products.map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  return (await getProducts()).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
-  const product = getProduct((await params).slug);
+  const product = await getProductBySlug((await params).slug);
   if (!product) return {};
   return {
     title: `${product.brand} ${product.name} | Trébol Perfumes`,
@@ -43,8 +44,9 @@ function NoteRow({ label, notes }: { label: string; notes?: string[] }) {
 }
 
 export default async function ProductPage({ params }: { params: Promise<Params> }) {
-  const product = getProduct((await params).slug);
+  const product = await getProductBySlug((await params).slug);
   if (!product) notFound();
+  const products = await getProducts();
 
   const { top, heart, base, key } = product.notes;
   const soldOut = isSoldOut(product);

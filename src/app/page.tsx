@@ -4,11 +4,10 @@ import { Footer } from "@/components/Footer";
 import { ProductCard } from "@/components/ProductCard";
 import { Hero } from "@/components/Hero";
 import { Reveal } from "@/components/Reveal";
-import { products } from "@/data/products";
+import { getProducts } from "@/lib/catalog";
 
-const featured = products.filter((p) => p.featured);
-
-export default function Home() {
+export default async function Home() {
+  const featured = (await getProducts()).filter((p) => p.featured);
   return (
     <div className="min-h-full bg-background">
       <Navbar />

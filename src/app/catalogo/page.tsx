@@ -3,14 +3,14 @@ import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CatalogExplorer } from "@/components/CatalogExplorer";
-import { products } from "@/data/products";
+import { getProducts } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "Catálogo | Trébol Perfumes",
   description: "Explora nuestra curaduría de fragancias selectas.",
 };
 
-export default function CatalogoPage() {
+export default async function CatalogoPage() {
   return (
     <div className="min-h-full bg-background">
       <Navbar />
@@ -29,7 +29,7 @@ export default function CatalogoPage() {
           </div>
         </section>
 
-        <CatalogExplorer products={products} />
+        <CatalogExplorer products={await getProducts()} />
       </main>
       <Footer />
     </div>
