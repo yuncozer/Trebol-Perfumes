@@ -16,11 +16,14 @@ export type Product = {
   slug: string;
   name: string;
   brand: string;
-  price: number;
-  /** Unidades disponibles (máximo que se puede pedir). */
+  /** Sin precio = aún no definido (p. ej. referencias agotadas). */
+  price?: number;
+  /** Unidades disponibles (máximo que se puede pedir). 0 = agotado. */
   stock: number;
   gender: Gender;
-  usage: Usage;
+  /** Categorías adicionales en las que también aparece en los filtros. */
+  alsoIn?: Gender[];
+  usage?: Usage;
   description: string;
   notes: Notes;
   accords: Accord[];
@@ -278,6 +281,7 @@ export const products: Product[] = [
     price: 65,
     stock: 1,
     gender: "Unisex",
+    alsoIn: ["Dama"],
     usage: "Noche",
     description: "Una fragancia unisex gourmand y especiada con café. Canela, cardamomo y jengibre abren cálidos; praliné y frutas confitadas endulzan el corazón, y el fondo de café, vainilla y tonka deja una estela adictiva.",
     notes: {"top": ["Canela", "Cardamomo", "Jengibre"], "heart": ["Praliné", "Frutas confitadas", "Flores blancas"], "base": ["Vainilla", "Café", "Haba tonka", "Benjuí", "Almizcle"]},
@@ -305,7 +309,7 @@ export const products: Product[] = [
     name: "Rome Paradox",
     price: 65,
     stock: 1,
-    gender: "Caballero",
+    gender: "Dama",
     usage: "Noche",
     description: "Una composición luminosa y sofisticada: frescura vibrante con una profundidad cálida y sensual. Cítricos y frutas jugosas abren, flores blancas con matices marinos forman el corazón, y el fondo es suave con ámbar, vainilla y caramelo.",
     notes: {"top": ["Cítricos", "Bergamota", "Grosella negra", "Naranja dulce", "Pera"], "heart": ["Flores blancas", "Lirio del valle", "Heliotropo", "Flor de naranjo"], "base": ["Ámbar", "Ámbar gris", "Almizcle", "Vainilla", "Caramelo"]},
@@ -480,6 +484,52 @@ export const products: Product[] = [
     accords: [{"name": "Amaderado", "strength": 98, "color": "#8a5a33"}, {"name": "Especiado", "strength": 89, "color": "#b5532f"}, {"name": "Dulce", "strength": 58, "color": "#a8744f"}, {"name": "Ámbar", "strength": 55, "color": "#b9803a"}, {"name": "Cuero", "strength": 52, "color": "#6a3f2a"}, {"name": "Floral", "strength": 49, "color": "#c46a8a"}, {"name": "Cítrico", "strength": 44, "color": "#d9b44a"}],
     image: "/products/32.jpg",
   },
+  {
+    id: "33",
+    slug: "lattafa-yara-elixir",
+    brand: "Lattafa",
+    name: "Yara Elixir",
+    stock: 0,
+    gender: "Dama",
+    description: "Una evolución más intensa del Yara original: divertida, adictiva y envolvente. Fresa con toque de s'mores y grosella negra abren con calidez gourmand; jazmín y flor de naranjo florecen en el corazón, y el fondo de vainilla, caramelo, ámbar y almizcle es cremoso y decadente.",
+    notes: {"top": ["Fresa", "S'mores", "Grosella negra"], "heart": ["Jazmín", "Flor de naranjo"], "base": ["Vainilla", "Caramelo", "Ámbar", "Almizcle"]},
+    accords: [{"name": "Dulce", "strength": 98, "color": "#a8744f"}, {"name": "Floral", "strength": 76, "color": "#c46a8a"}, {"name": "Afrutado", "strength": 68, "color": "#c9683f"}, {"name": "Ámbar", "strength": 56, "color": "#b9803a"}, {"name": "Almizcle", "strength": 53, "color": "#c9b8a3"}],
+  },
+  {
+    id: "34",
+    slug: "armaf-club-de-nuit-woman",
+    brand: "Armaf",
+    name: "Club de Nuit Woman",
+    stock: 0,
+    gender: "Dama",
+    description: "Una fragancia elegante y femenina de encanto romántico. Cítricos y durazno abren con luz; rosa, jazmín y lichi forman un corazón floral y frutal, y el fondo de pachulí, almizcle, vainilla y vetiver le da carácter y permanencia.",
+    notes: {"top": ["Naranja", "Bergamota", "Toronja", "Durazno"], "heart": ["Rosa", "Jazmín", "Lichi", "Geranio"], "base": ["Pachulí", "Almizcle", "Vainilla", "Vetiver"]},
+    accords: [{"name": "Floral", "strength": 98, "color": "#c46a8a"}, {"name": "Cítrico", "strength": 88, "color": "#d9b44a"}, {"name": "Afrutado", "strength": 73, "color": "#c9683f"}, {"name": "Terroso", "strength": 57, "color": "#6b6a3e"}, {"name": "Almizcle", "strength": 54, "color": "#c9b8a3"}, {"name": "Dulce", "strength": 51, "color": "#a8744f"}, {"name": "Amaderado", "strength": 48, "color": "#8a5a33"}],
+  },
+  {
+    id: "35",
+    slug: "maison-alhambra-delilah",
+    brand: "Maison Alhambra",
+    name: "Delilah",
+    stock: 0,
+    gender: "Dama",
+    description: "Un floral rosado, puramente femenino, que te hace sentir como de la realeza. Rosa turca, lirio del valle y peonía se acentúan con notas vivas de lichi, ruibarbo y bergamota, y la vainilla, el almizcle y la cachemira envuelven con calidez y sensualidad.",
+    notes: {"top": ["Lichi", "Ruibarbo", "Bergamota"], "heart": ["Rosa turca", "Lirio del valle", "Peonía"], "base": ["Vainilla", "Almizcle", "Madera de cachemira"]},
+    accords: [{"name": "Floral", "strength": 98, "color": "#c46a8a"}, {"name": "Afrutado", "strength": 71, "color": "#c9683f"}, {"name": "Dulce", "strength": 59, "color": "#a8744f"}, {"name": "Almizcle", "strength": 56, "color": "#c9b8a3"}, {"name": "Amaderado", "strength": 53, "color": "#8a5a33"}, {"name": "Cítrico", "strength": 47, "color": "#d9b44a"}],
+  },
+  {
+    id: "36",
+    slug: "armaf-odyssey-candee",
+    brand: "Armaf",
+    name: "Odyssey Candee",
+    stock: 0,
+    gender: "Dama",
+    description: "Una fragancia dulce e irresistible de sofisticación golosa. Notas verdes y naranja abren con frescura; madreselva, tuberosa y jazmín egipcio forman un corazón floral blanco, y el fondo de vainilla, iris y sándalo es suave y elegante.",
+    notes: {"top": ["Notas verdes", "Naranja"], "heart": ["Madreselva", "Tuberosa", "Jazmín egipcio"], "base": ["Vainilla", "Iris", "Sándalo"]},
+    accords: [{"name": "Floral", "strength": 98, "color": "#c46a8a"}, {"name": "Dulce", "strength": 55, "color": "#a8744f"}, {"name": "Amaderado", "strength": 52, "color": "#8a5a33"}, {"name": "Aromático", "strength": 46, "color": "#5f8f6a"}, {"name": "Cítrico", "strength": 43, "color": "#d9b44a"}],
+  },
 ];
+
+export const isSoldOut = (p: Product) => p.stock <= 0;
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);

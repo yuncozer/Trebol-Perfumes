@@ -41,8 +41,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]") as Line[];
       setLines(
         raw
-          .filter((l) => products.some((p) => p.id === l.id) && l.qty > 0)
-          .map((l) => ({ ...l, qty: Math.min(maxFor(l.id), l.qty) })),
+          .map((l) => ({ ...l, qty: Math.min(maxFor(l.id), l.qty) }))
+          .filter((l) => l.qty > 0),
       );
     } catch {}
     setReady(true);
@@ -63,6 +63,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, [open]);
 
   const add = useCallback((id: string) => {
+    if (maxFor(id) <= 0) return;
     setLines((ls) => {
       const found = ls.find((l) => l.id === id);
       if (!found) return [...ls, { id, qty: 1 }];
@@ -85,12 +86,12 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     [lines],
   );
   const count = items.reduce((n, i) => n + i.qty, 0);
-  const total = items.reduce((n, i) => n + i.qty * i.product.price, 0);
+  const total = items.reduce((n, i) => n + i.qty * (i.product.price ?? 0), 0);
 
   const message = [
     "Hola Trébol Perfumes, quisiera concretar la compra de los siguientes perfumes:",
     "",
-    ...items.map((i) => `• ${i.qty > 1 ? `${i.qty} x ` : ""}${i.product.brand} ${i.product.name} — $${i.product.price * i.qty}`),
+    ...items.map((i) => `• ${i.qty > 1 ? `${i.qty} x ` : ""}${i.product.brand} ${i.product.name} — $${(i.product.price ?? 0) * i.qty}`),
     "",
     `Total: $${total}`,
     "",
@@ -161,7 +162,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
                           ) : (
                             <p className="text-[10px] uppercase tracking-[0.25em] text-moss">Última unidad</p>
                           )}
-                          <p className="font-display text-lg text-gold">${product.price * qty}</p>
+                          <p className="font-display text-lg text-gold">${(product.price ?? 0) * qty}</p>
                         </div>
                       </div>
                       <button type="button" aria-label={`Eliminar ${product.name}`} onClick={() => setQty(product.id, 0)} className="self-start p-1 text-moss/70 hover:text-foreground">

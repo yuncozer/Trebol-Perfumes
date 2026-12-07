@@ -7,7 +7,9 @@ import { Footer } from "@/components/Footer";
 import { CatalogCard } from "@/components/CatalogCard";
 import { AddToCartButton } from "@/components/AddToCartButton";
 import { UsageBadge, UsageMeter } from "@/components/UsageBadge";
-import { getProduct, products } from "@/data/products";
+import { ProductPlaceholder, SoldOutBadge } from "@/components/ProductPlaceholder";
+import { getProduct, isSoldOut, products } from "@/data/products";
+import { CONTACT } from "@/data/contact";
 
 type Params = { slug: string };
 
@@ -45,10 +47,16 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
   if (!product) notFound();
 
   const { top, heart, base, key } = product.notes;
+  const soldOut = isSoldOut(product);
+  const notifyUrl = `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(
+    `Hola Trébol Perfumes, me interesa el ${product.brand} ${product.name}. ¿Me avisan cuando vuelva a estar disponible?`,
+  )}`;
   const related = [
     ...products.filter((p) => p.id !== product.id && p.brand === product.brand),
     ...products.filter((p) => p.id !== product.id && p.brand !== product.brand && p.gender === product.gender),
-  ].slice(0, 4);
+  ]
+    .sort((a, b) => Number(isSoldOut(a)) - Number(isSoldOut(b)))
+    .slice(0, 4);
 
   return (
     <div className="min-h-full bg-background">
@@ -64,19 +72,29 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
           <div className="grid gap-10 pb-16 lg:grid-cols-2 lg:gap-16 lg:pb-24">
             <div className="lg:sticky lg:top-28 lg:self-start">
               <div className="relative aspect-square overflow-hidden bg-[#f3efe7] sm:aspect-[4/4.4]">
-                {product.image && (
+                {product.image ? (
                   <FadeImage
                     src={product.image}
                     alt={`${product.name} de ${product.brand}`}
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-contain p-8 mix-blend-multiply sm:p-12"
+                    className={`object-contain p-8 mix-blend-multiply sm:p-12 ${soldOut ? "opacity-50 grayscale" : ""}`}
                   />
+                ) : (
+                  <ProductPlaceholder brand={product.brand} name={product.name} size="large" />
                 )}
-                <span className="absolute left-4 top-4">
-                  <UsageBadge usage={product.usage} />
-                </span>
+                {soldOut ? (
+                  <span className="absolute left-4 top-4">
+                    <SoldOutBadge large />
+                  </span>
+                ) : (
+                  product.usage && (
+                    <span className="absolute left-4 top-4">
+                      <UsageBadge usage={product.usage} />
+                    </span>
+                  )
+                )}
               </div>
             </div>
 
@@ -86,21 +104,63 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
                 {product.name}
               </h1>
               <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-                <p className="font-display text-3xl text-gold">${product.price}</p>
+                {soldOut ? (
+                  <p className="font-display text-3xl italic text-foreground/50">Agotado</p>
+                ) : (
+                  product.price != null && <p className="font-display text-3xl text-gold">${product.price}</p>
+                )}
                 <span className="h-4 w-px bg-line" />
                 <p className="text-[11px] uppercase tracking-[0.3em] text-moss">{product.gender}</p>
-                <span className="h-4 w-px bg-line" />
-                <p className="text-[11px] uppercase tracking-[0.3em] text-gold">
-                  {product.stock === 1 ? "Última unidad" : `Quedan ${product.stock} unidades`}
-                </p>
+                {!soldOut && (
+                  <>
+                    <span className="h-4 w-px bg-line" />
+                    <p className="text-[11px] uppercase tracking-[0.3em] text-gold">
+                      {product.stock === 1 ? "Última unidad" : `Quedan ${product.stock} unidades`}
+                    </p>
+                  </>
+                )}
               </div>
 
-              <UsageMeter usage={product.usage} />
+              {soldOut && (
+                <div className="mt-8 border border-line bg-white/[0.02] px-5 py-5 sm:px-6">
+                  <div className="flex items-center gap-3">
+                    <span className="h-1.5 w-1.5 rounded-full bg-moss" aria-hidden />
+                    <p className="text-[10px] uppercase tracking-[0.35em] text-gold">Sin existencias por ahora</p>
+                  </div>
+                  <p className="mt-3 text-sm leading-7 text-foreground/70">
+                    Esta fragancia está agotada en este momento. Escríbenos y te avisamos en cuanto vuelva a
+                    estar disponible.
+                  </p>
+                </div>
+              )}
+
+              {product.usage && <UsageMeter usage={product.usage} />}
 
               <p className="mt-8 text-base leading-8 text-foreground/80">{product.description}</p>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <AddToCartButton id={product.id} stock={product.stock} />
+              <div className={`mt-8 flex flex-col gap-3 sm:flex-row ${soldOut ? "sm:flex-wrap" : ""}`}>
+                {soldOut ? (
+                  <>
+                    <button
+                      type="button"
+                      disabled
+                      aria-disabled
+                      className="flex cursor-not-allowed sm:basis-full items-center justify-center whitespace-nowrap border border-line bg-white/[0.03] px-8 py-4 text-[11px] uppercase tracking-[0.3em] text-foreground/40"
+                    >
+                      Agotado
+                    </button>
+                    <a
+                      href={notifyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex flex-1 items-center justify-center whitespace-nowrap bg-gold px-8 py-4 text-[11px] font-medium uppercase tracking-[0.3em] text-black transition-colors hover:bg-[#d4b882]"
+                    >
+                      Avísame cuando vuelva
+                    </a>
+                  </>
+                ) : (
+                  <AddToCartButton id={product.id} stock={product.stock} />
+                )}
                 <Link
                   href="/catalogo"
                   className="flex items-center justify-center whitespace-nowrap border border-line px-8 py-4 text-[11px] uppercase tracking-[0.3em] text-foreground transition-colors hover:border-gold hover:text-gold"

@@ -176,7 +176,7 @@ function FilterPanel({
 
 export function CatalogExplorer({ products }: { products: Product[] }) {
   const bounds = useMemo<[number, number]>(() => {
-    const prices = products.map((p) => p.price);
+    const prices = products.flatMap((p) => (p.price != null ? [p.price] : []));
     return [Math.floor(Math.min(...prices) / 5) * 5, Math.ceil(Math.max(...prices) / 5) * 5];
   }, [products]);
 
@@ -201,25 +201,27 @@ export function CatalogExplorer({ products }: { products: Product[] }) {
     return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0]));
   }, [products]);
 
+  const priceActive = filters.price[0] !== bounds[0] || filters.price[1] !== bounds[1];
+
   const filtered = useMemo(() => {
     const q = normalize(deferredQuery.trim());
     const [lo, hi] = filters.price;
     const list = products.filter(
       (p) =>
         (!q || normalize(`${p.brand} ${p.name}`).includes(q)) &&
-        (!filters.gender || p.gender === filters.gender || p.gender === "Unisex") &&
+        (!filters.gender || p.gender === filters.gender || !!p.alsoIn?.includes(filters.gender)) &&
         (!filters.usage || p.usage === filters.usage) &&
         (!filters.brands.length || filters.brands.includes(p.brand)) &&
-        p.price >= lo &&
-        p.price <= hi,
+        (p.price == null ? !priceActive : p.price >= lo && p.price <= hi),
     );
-    if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
-    else if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
+    if (sort === "price-asc") list.sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity));
+    else if (sort === "price-desc") list.sort((a, b) => (b.price ?? -Infinity) - (a.price ?? -Infinity));
     else if (sort === "name") list.sort((a, b) => a.name.localeCompare(b.name));
+    // Los agotados siempre al final.
+    list.sort((a, b) => Number(a.stock <= 0) - Number(b.stock <= 0));
     return list;
-  }, [products, filters, deferredQuery, sort]);
+  }, [products, filters, deferredQuery, sort, priceActive]);
 
-  const priceActive = filters.price[0] !== bounds[0] || filters.price[1] !== bounds[1];
   const chips: { key: string; label: string; clear: () => void }[] = [];
   if (filters.usage)
     chips.push({ key: "u", label: filters.usage, clear: () => setFilters({ ...filters, usage: null }) });
@@ -330,9 +332,6 @@ export function CatalogExplorer({ products }: { products: Product[] }) {
                 </>
               ) : (
                 "Toda la colección"
-              )}
-              {filters.gender && filters.gender !== "Unisex" && (
-                <span className="ml-3 normal-case tracking-[0.05em] text-moss/80">· incluye unisex</span>
               )}
             </p>
             {chips.map((c) => (
