@@ -497,6 +497,7 @@ export const products: Product[] = [
   },
   {
     id: "34",
+    image: "/products/34.jpg",
     slug: "armaf-club-de-nuit-woman",
     brand: "Armaf",
     name: "Club de Nuit Woman",
@@ -508,6 +509,7 @@ export const products: Product[] = [
   },
   {
     id: "35",
+    image: "/products/35.jpg",
     slug: "maison-alhambra-delilah",
     brand: "Maison Alhambra",
     name: "Delilah",
@@ -519,6 +521,7 @@ export const products: Product[] = [
   },
   {
     id: "36",
+    image: "/products/36.jpg",
     slug: "armaf-odyssey-candee",
     brand: "Armaf",
     name: "Odyssey Candee",
@@ -530,6 +533,7 @@ export const products: Product[] = [
   },
   {
     id: "37",
+    image: "/products/37.jpg",
     slug: "afnan-9pm-night-out",
     brand: "Afnan",
     name: "9 PM Night Out",
@@ -541,6 +545,7 @@ export const products: Product[] = [
   },
   {
     id: "38",
+    image: "/products/38.jpg",
     slug: "lattafa-asad",
     brand: "Lattafa",
     name: "Asad",
