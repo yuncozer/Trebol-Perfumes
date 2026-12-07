@@ -528,6 +528,28 @@ export const products: Product[] = [
     notes: {"top": ["Notas verdes", "Naranja"], "heart": ["Madreselva", "Tuberosa", "Jazmín egipcio"], "base": ["Vainilla", "Iris", "Sándalo"]},
     accords: [{"name": "Floral", "strength": 98, "color": "#c46a8a"}, {"name": "Dulce", "strength": 55, "color": "#a8744f"}, {"name": "Amaderado", "strength": 52, "color": "#8a5a33"}, {"name": "Aromático", "strength": 46, "color": "#5f8f6a"}, {"name": "Cítrico", "strength": 43, "color": "#d9b44a"}],
   },
+  {
+    id: "37",
+    slug: "afnan-9pm-night-out",
+    brand: "Afnan",
+    name: "9 PM Night Out",
+    stock: 0,
+    gender: "Caballero",
+    description: "Un extrait audaz pensado para salir de noche. Pitahaya, bergamota, coñac, lavanda y manzana abren con energía; cardamomo, gamuza, toffee y cedro forman un corazón especiado y envolvente, y el fondo de haba tonka, Akigalawood, Ambrofix y pachulí deja una estela cálida y magnética.",
+    notes: {"top": ["Pitahaya", "Bergamota", "Coñac", "Lavanda", "Manzana"], "heart": ["Cardamomo", "Mahonial", "Gamuza", "Toffee", "Cedro"], "base": ["Haba tonka", "Akigalawood", "Ambrofix", "Pachulí"]},
+    accords: [{"name": "Especiado", "strength": 96, "color": "#b5532f"}, {"name": "Ámbar", "strength": 86, "color": "#b9803a"}, {"name": "Afrutado", "strength": 74, "color": "#c9683f"}, {"name": "Dulce", "strength": 66, "color": "#a8744f"}, {"name": "Amaderado", "strength": 58, "color": "#8a5a33"}, {"name": "Aromático", "strength": 48, "color": "#5f8f6a"}],
+  },
+  {
+    id: "38",
+    slug: "lattafa-asad",
+    brand: "Lattafa",
+    name: "Asad",
+    stock: 0,
+    gender: "Caballero",
+    description: "El león de Lattafa: intenso, especiado y seguro de sí mismo. Pimienta negra, piña y tabaco abren con fuerza; café, iris y pachulí le dan un corazón oscuro y elegante, y el fondo de ámbar, vainilla, maderas secas, benjuí y ládano lo hace profundo y duradero.",
+    notes: {"top": ["Pimienta negra", "Piña", "Tabaco"], "heart": ["Café", "Iris", "Pachulí"], "base": ["Ámbar", "Vainilla", "Maderas secas", "Benjuí", "Ládano"]},
+    accords: [{"name": "Ámbar", "strength": 98, "color": "#b9803a"}, {"name": "Especiado", "strength": 88, "color": "#b5532f"}, {"name": "Amaderado", "strength": 72, "color": "#8a5a33"}, {"name": "Dulce", "strength": 64, "color": "#a8744f"}, {"name": "Resinoso", "strength": 56, "color": "#7d5b6b"}, {"name": "Terroso", "strength": 46, "color": "#6b6a3e"}],
+  },
 ];
 
 export const isSoldOut = (p: Product) => p.stock <= 0;

@@ -282,8 +282,20 @@ export function CatalogExplorer({ products }: { products: Product[] }) {
               onChange={(e) => setFilters({ ...filters, query: e.target.value })}
               placeholder="Buscar perfume"
               aria-label="Buscar perfume"
-              className="w-full border border-line bg-white/[0.02] py-3 pl-11 pr-4 text-sm text-foreground placeholder:text-moss/70 transition-colors focus:border-gold focus:outline-none"
+              className="w-full border border-line bg-white/[0.02] py-3 pl-11 pr-11 text-sm text-foreground placeholder:text-moss/70 transition-colors focus:border-gold focus:outline-none [&::-webkit-search-cancel-button]:appearance-none"
             />
+            {filters.query && (
+              <button
+                type="button"
+                onClick={() => setFilters({ ...filters, query: "" })}
+                aria-label="Borrar búsqueda"
+                className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-moss transition-colors hover:text-gold focus-visible:text-gold focus-visible:outline-none"
+              >
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" aria-hidden>
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              </button>
+            )}
           </div>
           <label className="hidden items-center gap-3 text-[10px] uppercase tracking-[0.3em] text-moss md:flex">
             Ordenar
