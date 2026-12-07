@@ -20,7 +20,7 @@ export function CatalogCard({ product, index }: { product: Product; index: numbe
             alt={`${product.name} de ${product.brand}`}
             fill
             sizes="(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"
-            className={`object-contain p-6 mix-blend-multiply transition-transform duration-700 ease-out group-hover:scale-[1.06] sm:p-8 ${soldOut ? "opacity-50 grayscale" : ""}`}
+            className={`object-contain p-6 mix-blend-multiply transition-transform duration-700 ease-out group-hover:scale-[1.06] sm:p-8 ${soldOut ? "opacity-60" : ""}`}
           />
         ) : (
           <ProductPlaceholder brand={product.brand} name={product.name} />

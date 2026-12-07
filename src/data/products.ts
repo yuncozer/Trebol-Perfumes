@@ -486,6 +486,7 @@ export const products: Product[] = [
   },
   {
     id: "33",
+    image: "/products/33.jpg",
     slug: "lattafa-yara-elixir",
     brand: "Lattafa",
     name: "Yara Elixir",

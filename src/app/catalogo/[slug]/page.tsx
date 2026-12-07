@@ -79,7 +79,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 50vw"
-                    className={`object-contain p-8 mix-blend-multiply sm:p-12 ${soldOut ? "opacity-50 grayscale" : ""}`}
+                    className={`object-contain p-8 mix-blend-multiply sm:p-12 ${soldOut ? "opacity-60" : ""}`}
                   />
                 ) : (
                   <ProductPlaceholder brand={product.brand} name={product.name} size="large" />
