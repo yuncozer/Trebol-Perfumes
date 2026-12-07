@@ -2,7 +2,9 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { Suspense } from "react";
 import { CatalogExplorer } from "@/components/CatalogExplorer";
+import { CatalogExplorerFromUrl } from "@/components/CatalogExplorerFromUrl";
 import { getProducts } from "@/lib/catalog";
 
 export const metadata: Metadata = {
@@ -11,6 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default async function CatalogoPage() {
+  const products = await getProducts();
   return (
     <div className="min-h-full bg-background">
       <Navbar />
@@ -29,7 +32,10 @@ export default async function CatalogoPage() {
           </div>
         </section>
 
-        <CatalogExplorer products={await getProducts()} />
+        {/* La selección se lee de la URL en el navegador; el HTML inicial muestra toda la colección. */}
+        <Suspense fallback={<CatalogExplorer products={products} />}>
+          <CatalogExplorerFromUrl products={products} />
+        </Suspense>
       </main>
       <Footer />
     </div>

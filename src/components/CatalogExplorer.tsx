@@ -1,6 +1,9 @@
 "use client";
 
-import { useDeferredValue, useEffect, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import type { ReadonlyURLSearchParams } from "next/navigation";
+import { ShareButton } from "@/components/ShareButton";
+import { LAST_CATALOG_KEY, catalogQueryString, parseCatalogParams } from "@/lib/catalogUrl";
 import { useExit } from "@/lib/useExit";
 import { CatalogCard } from "@/components/CatalogCard";
 import { UsageIcon, USAGE_STYLE } from "@/components/UsageBadge";
@@ -174,15 +177,54 @@ function FilterPanel({
   );
 }
 
-export function CatalogExplorer({ products }: { products: Product[] }) {
+export function CatalogExplorer({
+  products,
+  params = null,
+}: {
+  products: Product[];
+  /** Filtros de la URL. Sin ellos (render inicial) se muestra toda la colección. */
+  params?: ReadonlyURLSearchParams | null;
+}) {
   const bounds = useMemo<[number, number]>(() => {
     const prices = products.flatMap((p) => (p.price != null ? [p.price] : []));
     return [Math.floor(Math.min(...prices) / 5) * 5, Math.ceil(Math.max(...prices) / 5) * 5];
   }, [products]);
 
   const initial: Filters = { query: "", gender: null, usage: null, brands: [], price: bounds };
-  const [filters, setFilters] = useState<Filters>(initial);
-  const [sort, setSort] = useState("default");
+  const brandList = useMemo(() => [...new Set(products.map((p) => p.brand))], [products]);
+  const fromParams = (sp: ReadonlyURLSearchParams | null) => {
+    if (!sp) return { filters: initial, sort: "default" };
+    const { sort, ...f } = parseCatalogParams(sp, brandList, bounds);
+    return { filters: f as Filters, sort };
+  };
+  const [filters, setFilters] = useState<Filters>(() => fromParams(params).filters);
+  const [sort, setSort] = useState(() => fromParams(params).sort);
+
+  // Mantiene la URL al día con la selección, para poder compartirla.
+  const lastWritten = useRef<string | null>(null);
+  const paramsStr = params?.toString() ?? "";
+  const [seenParams, setSeenParams] = useState(paramsStr);
+  if (params && paramsStr !== seenParams) {
+    // La URL cambió desde fuera (p. ej. el enlace “Catálogo” del menú): se adopta esa selección.
+    setSeenParams(paramsStr);
+    if (paramsStr !== lastWritten.current) {
+      const next = fromParams(params);
+      setFilters(next.filters);
+      setSort(next.sort);
+    }
+  }
+  useEffect(() => {
+    if (!params) return;
+    const qs = catalogQueryString({ ...filters, sort }, bounds);
+    const url = qs ? `/catalogo?${qs}` : "/catalogo";
+    lastWritten.current = new URLSearchParams(qs).toString();
+    if (window.location.pathname + window.location.search !== url) {
+      window.history.replaceState(window.history.state, "", url);
+    }
+    try {
+      sessionStorage.setItem(LAST_CATALOG_KEY, url);
+    } catch {}
+  }, [filters, sort, bounds, params]);
   const [drawer, setDrawer] = useState(false);
   const drawerExit = useExit(drawer);
   const deferredQuery = useDeferredValue(filters.query);
@@ -358,6 +400,9 @@ export function CatalogExplorer({ products }: { products: Product[] }) {
                 <span className="sr-only">Quitar filtro</span>
               </button>
             ))}
+            {(anything || sort !== "default") && (
+              <ShareButton title="Selección de Trébol Perfumes" label="Compartir selección" className="sm:ml-auto" />
+            )}
             {anything && (
               <button
                 type="button"

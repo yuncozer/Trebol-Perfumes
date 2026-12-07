@@ -1,10 +1,11 @@
 import { FadeImage } from "@/components/FadeImage";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CatalogCard } from "@/components/CatalogCard";
+import { CatalogBackLink } from "@/components/CatalogBackLink";
+import { ShareButton } from "@/components/ShareButton";
 import { AddToCartButton } from "@/components/AddToCartButton";
 import { UsageBadge, UsageMeter } from "@/components/UsageBadge";
 import { ProductPlaceholder, SoldOutBadge } from "@/components/ProductPlaceholder";
@@ -65,10 +66,9 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
       <Navbar />
       <main className="pt-20">
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-10">
-          <nav aria-label="Ruta" className="py-6 text-[10px] uppercase tracking-[0.3em] text-moss">
-            <Link href="/catalogo" className="transition-colors hover:text-gold">
-              ← Catálogo
-            </Link>
+          <nav aria-label="Ruta" className="flex items-center justify-between py-6 text-[10px] uppercase tracking-[0.3em] text-moss">
+            <CatalogBackLink className="transition-colors hover:text-gold">← Catálogo</CatalogBackLink>
+            <ShareButton title={`${product.brand} ${product.name} | Trébol Perfumes`} />
           </nav>
 
           <div className="grid gap-10 pb-16 lg:grid-cols-2 lg:gap-16 lg:pb-24">
@@ -163,12 +163,11 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
                 ) : (
                   <AddToCartButton id={product.id} stock={product.stock} />
                 )}
-                <Link
-                  href="/catalogo"
+                <CatalogBackLink
                   className="flex items-center justify-center whitespace-nowrap border border-line px-8 py-4 text-[11px] uppercase tracking-[0.3em] text-foreground transition-colors hover:border-gold hover:text-gold"
                 >
                   Seguir viendo
-                </Link>
+                </CatalogBackLink>
               </div>
 
               <section className="mt-12" aria-labelledby="piramide">
