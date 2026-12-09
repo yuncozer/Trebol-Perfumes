@@ -8,6 +8,8 @@ import { ProductQuickView } from "@/components/ProductQuickView";
 
 /** Inclinación de la cámara: se ve la mesa ligeramente desde arriba. */
 const TILT = 13;
+/** Los frascos se dibujan a esta escala y se reducen (evita que se vean pixelados). */
+const SUPERSAMPLE = 2;
 /** Giro automático en reposo (grados por segundo). */
 const IDLE_SPEED = 7;
 
@@ -140,7 +142,8 @@ export function FeaturedTurntable({ products }: { products: Product[] }) {
         best = i;
       }
       // Cada frasco mira siempre a la cámara (billboard) y se oscurece al alejarse.
-      el.style.transform = `rotateY(${i * step}deg) translateZ(${dims.R}px) rotateY(${-w}deg) rotateX(${TILT}deg)`;
+      // Se dibuja al doble de tamaño y se reduce: así queda nítido al acercarse en 3D.
+      el.style.transform = `rotateY(${i * step}deg) translateZ(${dims.R}px) rotateY(${-w}deg) rotateX(${TILT}deg) scale(${1 / SUPERSAMPLE})`;
       const f = (c + 1) / 2;
       el.style.filter = `brightness(${(0.42 + 0.58 * f).toFixed(3)}) saturate(${(0.7 + 0.3 * f).toFixed(3)})`;
       el.style.zIndex = String(Math.round(f * 100));
@@ -354,13 +357,12 @@ export function FeaturedTurntable({ products }: { products: Product[] }) {
               aria-label={`${p.brand} ${p.name}${isSoldOut(p) ? " (agotado)" : ""}: ver ficha`}
               className="absolute block cursor-pointer outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-8 focus-visible:outline-gold"
               style={{
-                width: dims.W,
-                height: dims.H,
-                left: -dims.W / 2,
-                top: -dims.H,
+                width: dims.W * SUPERSAMPLE,
+                height: dims.H * SUPERSAMPLE,
+                left: (-dims.W * SUPERSAMPLE) / 2,
+                top: -dims.H * SUPERSAMPLE,
                 transformOrigin: "50% 100%",
                 transformStyle: "flat",
-                willChange: "transform, filter",
               }}
               draggable={false}
             >

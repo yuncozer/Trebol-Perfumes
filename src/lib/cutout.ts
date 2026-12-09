@@ -5,7 +5,7 @@
  */
 const cache = new Map<string, Promise<string>>();
 
-export function cutoutImage(src: string, maxSize = 640): Promise<string> {
+export function cutoutImage(src: string, maxSize = 1600): Promise<string> {
   let p = cache.get(src);
   if (!p) {
     p = run(src, maxSize);
