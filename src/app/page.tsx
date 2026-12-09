@@ -2,6 +2,7 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ProductCard } from "@/components/ProductCard";
+import { FeaturedTurntable } from "@/components/FeaturedTurntable";
 import { Hero } from "@/components/Hero";
 import { Reveal } from "@/components/Reveal";
 import type { Metadata } from "next";
@@ -37,13 +38,19 @@ export default async function Home() {
             </Link>
           </div>
           </Reveal>
-          <div className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-            {featured.map((product, i) => (
-              <Reveal key={product.id} delay={i * 120}>
-                <ProductCard product={product} />
-              </Reveal>
-            ))}
-          </div>
+          {featured.length > 1 ? (
+            <Reveal delay={120}>
+              <div className="mt-10 sm:mt-14">
+                <FeaturedTurntable products={featured} />
+              </div>
+            </Reveal>
+          ) : (
+            <div className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+              {featured.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          )}
         </section>
 
         <section id="experiencia" className="border-y border-gold/15 bg-[#0a120c]">

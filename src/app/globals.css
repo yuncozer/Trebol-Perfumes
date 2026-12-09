@@ -303,7 +303,76 @@ body {
   animation: page-in 0.3s ease-out both;
 }
 
+/* Mesa giratoria del inicio y ficha en modal */
+@keyframes quickview-in {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) translateY(28px) rotateX(8deg) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes quickview-out {
+  to {
+    opacity: 0;
+    transform: perspective(1200px) translateY(18px) scale(0.96);
+  }
+}
+.quickview-in {
+  animation: quickview-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: 50% 100%;
+}
+.is-closing .quickview-in {
+  animation: quickview-out 0.3s ease-in forwards;
+}
+@keyframes accord-grow {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.accord-grow {
+  animation: accord-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes turntable-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.turntable-pop {
+  animation: turntable-pop 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes turntable-caption {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.turntable-caption {
+  animation: turntable-caption 0.45s ease-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .quickview-in,
+  .is-closing .quickview-in,
+  .accord-grow,
+  .turntable-pop,
+  .turntable-caption {
+    animation: none;
+  }
   .skeleton,
   .skeleton-light {
     animation: none;
