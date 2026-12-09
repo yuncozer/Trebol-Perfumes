@@ -7,6 +7,7 @@ import type { ProductRow } from "@/lib/productRow";
 import { getSupabase } from "@/lib/supabase/browser";
 import { ACCORD_FAMILIES, accordColor, accordsFromNotes } from "@/lib/accords";
 import { normalizeProductImage, slugify } from "@/lib/normalizeImage";
+import { lockScroll } from "@/lib/scrollLock";
 
 const GENDERS: Gender[] = ["Caballero", "Dama", "Unisex"];
 const NOTE_FIELDS: { key: keyof Notes; label: string; hint: string }[] = [
@@ -131,11 +132,11 @@ export function ProductEditor({
   const set = <K extends keyof Form>(k: K, v: Form[K]) => setForm((f) => ({ ...f, [k]: v }));
 
   useEffect(() => {
-    document.body.style.overflow = "hidden";
+    const unlock = lockScroll();
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && !busy && onClose();
     window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = "";
+      unlock();
       window.removeEventListener("keydown", onKey);
     };
   }, [busy, onClose]);

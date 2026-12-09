@@ -8,6 +8,7 @@ import { useExit } from "@/lib/useExit";
 import { CatalogCard } from "@/components/CatalogCard";
 import { UsageIcon, USAGE_STYLE } from "@/components/UsageBadge";
 import type { Gender, Product, Usage } from "@/data/products";
+import { lockScroll } from "@/lib/scrollLock";
 
 const GENDER_TABS: { value: Gender | null; label: string }[] = [
   { value: null, label: "Todos" },
@@ -231,10 +232,8 @@ export function CatalogExplorer({
   const stale = deferredQuery !== filters.query;
 
   useEffect(() => {
-    document.body.style.overflow = drawer ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
+    if (!drawer) return;
+    return lockScroll();
   }, [drawer]);
 
   const brandCounts = useMemo(() => {

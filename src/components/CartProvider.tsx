@@ -5,6 +5,7 @@ import Link from "next/link";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { CartProduct } from "@/lib/catalog";
 import { useExit } from "@/lib/useExit";
+import { lockScroll } from "@/lib/scrollLock";
 
 const WHATSAPP = "584120727876";
 const STORAGE_KEY = "trebol-cart-v1";
@@ -60,11 +61,12 @@ export function CartProvider({
   }, [lines, ready]);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    const unlock = lockScroll();
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = "";
+      unlock();
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);

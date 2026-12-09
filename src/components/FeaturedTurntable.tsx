@@ -105,7 +105,6 @@ export function FeaturedTurntable({ products }: { products: Product[] }) {
     target: null as number | null,
     pendingOpen: null as number | null,
     dragging: false,
-    dragFrom: 0,
     dragAngle: 0,
     moved: false,
     hover: false,
@@ -216,35 +215,88 @@ export function FeaturedTurntable({ products }: { products: Product[] }) {
     pauseIdle(s);
   };
 
-  // Arrastre con dedo o cursor.
-  const onPointerDown = (e: React.PointerEvent) => {
+  // Arrastre con dedo o cursor: el frasco de enfrente sigue al dedo y, al soltar,
+  // la mesa conserva la inercia y se detiene en el perfume más cercano.
+  const drag = useRef({ id: -1, x: 0, y: 0, lastX: 0, lastT: 0, v: 0, touch: false, front: 0 });
+  const degPerPx = 52 / Math.max(80, dims.R);
+  const endDrag = (cancelled: boolean) => {
     const s = anim.current;
+    const d = drag.current;
+    if (!s.dragging) return;
+    s.dragging = false;
+    d.id = -1;
+    if (!s.moved) {
+      if (d.touch) s.pausedUntil = performance.now() + 2500;
+      return;
+    }
+    // Velocidad en °/s; si el gesto se detuvo antes de soltar, no hay impulso.
+    const v = performance.now() - d.lastT > 90 || cancelled ? 0 : d.v;
+    // Inercia limitada: como mucho ~medio perfume más allá de donde quedó el dedo.
+    const projected = s.angle + Math.max(-step * 0.55, Math.min(step * 0.55, v * 0.18));
+    let snap = Math.round(projected / step) * step;
+    // Un gesto rápido, o un arrastre claro, siempre avanza al menos un perfume.
+    const moved = s.angle - s.dragAngle;
+    if (Math.round(s.dragAngle / step) * step === snap) {
+      if (Math.abs(v) > 120) snap += Math.sign(v) * step;
+      else if (Math.abs(moved) > step * 0.2) snap += Math.sign(moved) * step;
+    }
+    s.target = nearest(s.angle, snap);
+    pauseIdle(s);
+  };
+  const onPointerDown = (e: React.PointerEvent) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    const s = anim.current;
+    const d = drag.current;
+    d.id = e.pointerId;
+    d.x = d.lastX = e.clientX;
+    d.y = e.clientY;
+    d.lastT = performance.now();
+    d.v = 0;
+    d.touch = e.pointerType !== "mouse";
+    d.front = s.front;
     s.dragging = true;
     s.moved = false;
-    s.dragFrom = e.clientX;
-    s.dragAngle = s.target ?? s.angle;
+    // La mesa se "agarra" donde esté, aunque siga girando por inercia.
+    s.dragAngle = s.angle;
     s.target = null;
     s.pendingOpen = null;
+    // Al tocar la mesa, el giro automático se detiene (el dedo "agarra" la mesa).
+    if (d.touch) s.pausedUntil = Infinity;
   };
   const onPointerMove = (e: React.PointerEvent) => {
     const s = anim.current;
-    if (!s.dragging) return;
-    const dx = e.clientX - s.dragFrom;
-    if (!s.moved && Math.abs(dx) > 6) {
+    const d = drag.current;
+    if (!s.dragging || e.pointerId !== d.id) return;
+    const dx = e.clientX - d.x;
+    const dy = e.clientY - d.y;
+    if (!s.moved) {
+      // Solo cuenta como giro si el gesto es claramente horizontal;
+      // los gestos verticales los toma el navegador para desplazar la página.
+      if (Math.abs(dx) < 7 || Math.abs(dx) < Math.abs(dy) * 1.1) return;
       s.moved = true;
-      (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+      d.x = e.clientX;
+      d.lastX = e.clientX;
+      d.lastT = performance.now();
+      try {
+        (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+      } catch {
+        // El puntero ya pudo haber terminado.
+      }
+      return;
     }
-    if (s.moved) s.angle = s.dragAngle + dx * (180 / Math.max(260, dims.R * 2.4));
-  };
-  const onPointerUp = () => {
-    const s = anim.current;
-    if (!s.dragging) return;
-    s.dragging = false;
-    if (s.moved) {
-      s.target = nearest(s.angle, Math.round(s.angle / step) * step);
-      pauseIdle(s);
+    const now = performance.now();
+    const dt = Math.max(1, now - d.lastT);
+    const inst = ((e.clientX - d.lastX) * degPerPx * 1000) / dt;
+    d.v = d.v * 0.6 + inst * 0.4;
+    d.lastX = e.clientX;
+    d.lastT = now;
+    s.angle = s.dragAngle + (e.clientX - d.x) * degPerPx;
+    if (d.touch && s.front !== d.front) {
+      d.front = s.front;
+      navigator.vibrate?.(5);
     }
   };
+  const onPointerUp = () => endDrag(false);
 
   const current = products[front];
 
@@ -263,12 +315,14 @@ export function FeaturedTurntable({ products }: { products: Product[] }) {
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
-        onPointerCancel={onPointerUp}
+        onPointerCancel={() => endDrag(true)}
+        onLostPointerCapture={(e) => e.target === e.currentTarget && endDrag(false)}
         onPointerEnter={(e) => e.pointerType === "mouse" && (anim.current.hover = true)}
         onPointerLeave={(e) => {
+          if (e.pointerType !== "mouse") return;
           anim.current.hover = false;
-          onPointerUp();
-          void e;
+          // Sin captura (clic sin arrastrar), salir de la mesa termina el gesto.
+          if (!anim.current.moved) endDrag(false);
         }}
         onKeyDown={(e) => {
           if (e.key === "ArrowLeft") spin(-1);
@@ -349,6 +403,7 @@ export function FeaturedTurntable({ products }: { products: Product[] }) {
                 itemRefs.current[i] = el;
               }}
               href={`/catalogo/${p.slug}`}
+              onDragStart={(e) => e.preventDefault()}
               onClick={(e) => {
                 e.preventDefault();
                 if (anim.current.moved) return;
